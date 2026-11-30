@@ -25,6 +25,8 @@ tbl_sub <- trial |>
       gtsummary::tbl_regression(show_single_row = trt, exponentiate = TRUE)
   )
 forest_l8 <- add_forest(tbl_sub, pagesize = "L8")
+# the autofit message shows once a session: shown here, silently, it stays out of the test output
+suppressMessages(.forest_inform_autofit())
 # the portrait page is too narrow for 2.5in: warns that the text columns wrap
 forest_p10 <- suppressWarnings(add_forest(tbl_sub, pagesize = "P10"))
 
@@ -491,4 +493,39 @@ test_that("text put in the forest column: a header label is kept, body text is d
   )
   expect_warning(y <- adjust_forest_widths(marked), "body row 3 is dropped")
   expect_identical(.forest_body_text(y, gg), integer(0))
+})
+
+test_that("the header labels follow .get_default_forest_sizes(): their gap to the line at 1 stays (#270)", {
+  # the labels are placed for the plots' margins and axis expansion: change those, and the labels must still sit
+  # `label_gap_in` from the line at 1 as the header picture draws it
+  sizes <- .get_default_forest_sizes()
+  local_mocked_bindings(.get_default_forest_sizes = function() {
+    utils::modifyList(sizes, list(
+      margin_pt = 12, plot_margins = ggplot2::margin(0, 12, 0, 12, unit = "pt"), axis_expand = 0.15, label_gap_in = 0.1
+    ))
+  })
+  x <- adjust_forest_widths(forest_l8)
+  forest <- attr(x, "forest")
+  header <- forest$drawn$header
+  expect_true(header$fits)
+
+  # inches from the left edge of the header picture's panel
+  plot <- .forest_header_plot(header, forest$limits, .get_default_forest_sizes())
+  xr <- ggplot2::ggplot_build(plot)$layout$panel_params[[1]]$x.range
+  at <- function(value) (log10(value) - xr[1]) / diff(xr) * (forest$drawn$width - 2 * 12 / 72)
+  half <- .forest_measuring(c(
+    max(.forest_label_width(header$left, header$font_size)), max(.forest_label_width(header$right, header$font_size))
+  )) / 2
+  expect_equal(c(at(1) - at(header$x[1]) - half[1], at(header$x[2]) - half[2] - at(1)), c(0.1, 0.1), tolerance = 1e-6)
+})
+
+test_that("add_forest() says once a session that the table is autofitted without pagesize (#270)", {
+  rlang::reset_message_verbosity("crane_add_forest_autofit")
+  expect_message(add_forest(tbl_sub), "autofitted because `pagesize` is not set")
+  expect_no_message(add_forest(tbl_sub), message = "autofitted")
+
+  # never with pagesize or total_width: the table is fitted to its width
+  withr::local_options(rlib_message_verbosity = "verbose")
+  expect_no_message(add_forest(tbl_sub, pagesize = "L8"), message = "autofitted")
+  expect_no_message(add_forest(tbl_sub, total_width = 8), message = "autofitted")
 })
