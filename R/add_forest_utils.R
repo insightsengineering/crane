@@ -409,8 +409,7 @@
   width <- x$body$colwidths[[j]]
   .forest_measuring({
     # cached by add_forest()
-    axis_height <- forest$axis_height %||%
-      .forest_axis_height(.plot_centered_axis(forest$limits, forest$mean_estimate, .get_default_forest_sizes()))
+    axis_height <- forest$axis_height
     heights <- .forest_row_heights(x, j, forest$row_height, axis_height)
     header <- .forest_header_layout(x, forest, width, header_row)
     picture <- if (!is.null(header)) {
