@@ -43,7 +43,9 @@ Default is \code{NULL}.}
 \item{digits}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
 Specifies how summary statistics are rounded. Values may be either integer(s)
 or function(s). If not specified, default formatting is assigned
-via \code{assign_summary_digits()}. See below for details.}
+via \code{assign_summary_digits()}; percentages are formatted with
+\code{label_style_percent()} by default. See the 'digits argument' section of
+\code{\link[gtsummary:tbl_summary]{tbl_summary()}} for details.}
 
 \item{statistic}{(\code{formula})\cr
 Formula or list of formulas specifying the summary statistics to display.
