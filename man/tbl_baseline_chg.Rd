@@ -69,7 +69,7 @@ String identifying the analysis values. Default is \code{'AVAL'}.}
 \item{change_variable}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
 String identifying the change from baseline values. Default is \code{'CHG'}.}
 
-\item{x}{(\code{tbl_summary}, \code{tbl_svysummary}, \code{tbl_continuous}, \code{tbl_custom_summary})\cr
+\item{x}{(\code{tbl_summary}, \code{tbl_svysummary}, \code{tbl_continuous}, \code{tbl_svycontinuous}, \code{tbl_custom_summary})\cr
 A stratified 'gtsummary' table}
 
 \item{last}{(scalar \code{logical})\cr
