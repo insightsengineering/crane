@@ -17,7 +17,7 @@ tbl |>
 ```
 
 * New `pagesize`, `total_width` and `row_height` arguments fit the table to a citril page with exact row heights, so each CI lines up with its row.
-* Without `pagesize` or `total_width` the table is autofitted, so Word sets its column widths; `add_forest()` says so once per session.
+* Without `pagesize` or `total_width` the table uses autofit setting, so Word sets its column widths; `add_forest()` says so once per session.
 * New `adjust_forest_widths()` redraws the forest plot after the table changes, e.g. after `citril::decorate_tlg()` or `citril::set_column_widths()`.
 * The forest plot is drawn as one picture (one per row if the table is taller than the page).
 * The header is drawn on the plot's scale; `header_spaces` is deprecated.
