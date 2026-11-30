@@ -157,6 +157,7 @@ add_forest <- function(x,
   }
 
   .warn_if_no_magick()
+  if (is.null(pagesize) && is.null(total_width)) .forest_inform_autofit()
   page <- .forest_page(pagesize)
   if (!is.null(total_width)) .forest_warn_wider(total_width, pagesize)
 
