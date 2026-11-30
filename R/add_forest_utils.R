@@ -6,14 +6,16 @@
 #   2. .forest_draw():  renders the pictures, only when stale (.forest_is_stale())
 #   3. .forest_style(): re-applies what decoration resets (merges, row heights, 1pt fonts, HTML), every call
 
-# Default sizes for various elements in the forest plot
+# Default sizes of the forest plot, in one place: the pictures and the layout computed for them (row heights, header
+# label positions) both read them, so a change here moves both alike
 .get_default_forest_sizes <- function() {
+  margin_pt <- 5 # left and right margin of every plot (points)
   list(
     # Lines & Strokes (Standard ggplot sizes)
     line_axis = 0.5,
     line_ref = 0.4,
     errorbar_size = 0.6,
-    stroke = 0.8,
+    stroke = 0.8, # outline of the dots: adds to their size
     tick_width = 0.4,
 
     # Ticks (Standard units)
@@ -22,16 +24,28 @@
     tick_long = unit(0.2, "cm"),
 
     # Text
-    text_size = 9, # Standard point size
-    text_margin = 3,
+    text_size = 9, # axis labels (points)
+    text_margin = 3, # space between the ticks and the axis labels (points)
 
     # Dots
-    dot_max = 6, # Max dot size (e.g. 6pt)
+    dot_max = 6, # largest dot (p-value 1): up to 7 stays within a 0.24in row (row_height's default)
     dot_base = 2, # Default dot size if p-value missing
 
-    # plot margins: the row and header plots, and the x-axis plot
-    plot_margins = margin(t = 0, r = 5, b = 0, l = 5, unit = "pt"),
-    axis_plot_margins = margin(t = 0, r = 5, b = 3, l = 5, unit = "pt")
+    # plot margins: the row and header plots, and the x-axis plot. Top and bottom stay 0, so that the plotted rows
+    # line up with the table rows
+    margin_pt = margin_pt,
+    plot_margins = margin(t = 0, r = margin_pt, b = 0, l = margin_pt, unit = "pt"),
+    axis_plot_margins = margin(t = 0, r = margin_pt, b = 3, l = margin_pt, unit = "pt"),
+
+    # Layout
+    axis_expand = 0.05, # space added at each end of the x axis, as a share of its range (ggplot2's default)
+    # line height as a multiple of the font size: Arial's, as Word sets it. A font metric, not a style: crane sizes
+    # the rows for it
+    line_height = 1.15,
+    label_gap_in = 0.05, # space between a header label and the line at 1 (inches)
+    # height of the reference lines above the axis line, in the axis row (points). At 0 a table of one picture per
+    # row loses the top half of the axis line
+    axis_stub_pt = 3
   )
 }
 
@@ -53,6 +67,19 @@
     )
   }
   invisible(installed)
+}
+
+# Without `pagesize` or `total_width` the table keeps its autofit layout: Word sets the column widths, and text can
+# wrap past the row heights planned for the plot. A message, not a warning, so a pipeline does not stop; once a session
+.forest_inform_autofit <- function() {
+  cli::cli_inform(
+    c(
+      "The table is autofitted because {.arg pagesize} is not set: Word sets its column widths.",
+      "i" = "Set {.arg pagesize} to the page size you decorate the table for, e.g. {.code pagesize = \"L8\"}."
+    ),
+    .frequency = "once",
+    .frequency_id = "crane_add_forest_autofit"
+  )
 }
 
 # Pulls the two treatment labels from the spanning headers, NULL if not found.
@@ -97,7 +124,7 @@
   fin_high <- finite(conf_high)
   fin_est <- finite(estimate)
   # rows without a usable estimate and CI get only the reference lines
-  ok <- !vapply(seq_len(nrow(tb)), function(i) .is_na_or_chr(x, i, estimate, conf_low, conf_high), logical(1))
+  ok <- !vapply(seq_len(nrow(tb)), function(i) .is_na_chr_large(x, i, estimate, conf_low, conf_high), logical(1))
   plotted <- function(col) {
     values <- tb[[col]]
     values[!ok] <- NA
@@ -155,7 +182,7 @@
       shape = 21, fill = "white", stroke = sizes$stroke
     ) +
     ggplot2::scale_size_identity() +
-    ggplot2::scale_x_log10(limits = forest$limits) +
+    ggplot2::scale_x_log10(limits = forest$limits, expand = ggplot2::expansion(mult = sizes$axis_expand)) +
     ggplot2::scale_y_reverse(limits = c(sum(heights), 0), expand = c(0, 0)) +
     ggplot2::theme_void() +
     ggplot2::theme(plot.margin = sizes$plot_margins, legend.position = "none")
@@ -179,7 +206,9 @@
       size = header$font_size / ggplot2::.pt, hjust = 0.5, vjust = 0.5, family = .forest_label_family
     ) +
     # in a narrow column a label can be centered outside the limits: draw it, don't drop it
-    ggplot2::scale_x_log10(limits = limits, oob = scales::oob_keep) +
+    ggplot2::scale_x_log10(
+      limits = limits, oob = scales::oob_keep, expand = ggplot2::expansion(mult = sizes$axis_expand)
+    ) +
     ggplot2::scale_y_continuous(limits = c(0, max(length(header$left), length(header$right))), expand = c(0, 0)) +
     ggplot2::coord_cartesian(clip = "off") +
     ggplot2::theme_void() +
@@ -195,6 +224,7 @@
     # LOG SCALE WITH DYNAMIC BREAKS
     scale_x_log10(
       limits = limits,
+      expand = ggplot2::expansion(mult = sizes$axis_expand),
       # 'n = 5' suggests roughly 5 numbers (e.g. 0.2, 0.5, 1, 2, 5)
       breaks = scales::breaks_log(n = 5),
       # Format labels to avoid scientific notation (e.g., "0.5" instead of "5e-1")
@@ -414,7 +444,8 @@
     header <- .forest_header_layout(x, forest, width, header_row)
     picture <- if (!is.null(header)) {
       # a footnote mark next to the picture takes a line of its own
-      mark_in <- if (.forest_has_text(.forest_cell_text(x$header, header_row, j))) header$font_size * 1.15 / 72 else 0
+      line_in <- header$font_size * .get_default_forest_sizes()$line_height / 72
+      mark_in <- if (.forest_has_text(.forest_cell_text(x$header, header_row, j))) line_in else 0
       c(header_row, j, header$height + mark_in)
     }
     table_height <- .forest_part_height(x, "header", picture) + sum(heights) + .forest_part_height(x, "footer")
@@ -451,13 +482,15 @@
 
 # Header labels (each over "Better") either side of the line at 1: one line each if that fits, else wrapped to the
 # narrower side. `fits` is FALSE when a label is cut off at the edge (`cut_off`) or crosses the line (`crosses`).
-.forest_label_layout <- function(labels, limits, width_in, pt, gap_in = 0.05) {
+.forest_label_layout <- function(labels, limits, width_in, pt) {
+  sizes <- .get_default_forest_sizes()
   measure <- function(text) .forest_label_width(text, pt)
-  margin_in <- 5 / 72 # the plots' 5pt left and right margins
-  tolerance <- 0.005
+  gap_in <- sizes$label_gap_in
+  margin_in <- sizes$margin_pt / 72
+  tolerance <- 0.005 # rounding slack (inches)
   panel_in <- width_in - 2 * margin_in
-  # x range of the panel in log10 units, with ggplot's default 5% expansion
-  xr <- log10(limits) + c(-0.05, 0.05) * diff(log10(limits))
+  # x range of the panel in log10 units, with the plots' axis expansion
+  xr <- log10(limits) + c(-1, 1) * sizes$axis_expand * diff(log10(limits))
   one_in <- -xr[1] / diff(xr) * panel_in # position of the line at 1, inches
   place <- function(max_in) {
     left <- c(.forest_wrap(labels$left, max_in, measure), "Better")
@@ -473,7 +506,7 @@
     list(
       font_size = pt, left = left, right = right,
       x = 10^(xr[1] + centers / panel_in * diff(xr)),
-      height = max(length(left), length(right)) * pt * 1.15 / 72,
+      height = max(length(left), length(right)) * pt * sizes$line_height / 72,
       fits = !cut_off && !crosses, cut_off = cut_off, crosses = crosses
     )
   }
@@ -523,8 +556,9 @@
 .forest_line_safety <- 0.03
 
 # Wrapped line count of each cell of a table part (0 for empty, merged-away and `skip` cells) and the line pitch
-# (pt; Arial: 1.15em). Texts are measured whole; only those too wide for their cell are wrapped word by word.
-.forest_part_lines <- function(x, part, skip = integer(0), safety_in = .forest_line_safety) {
+# (pt; `line_height` times the font size). Texts are measured whole; only those too wide for their cell are wrapped
+# word by word.
+.forest_part_lines <- function(x, part, skip = integer(0)) {
   p <- x[[part]]
   st <- p$styles
   spacing <- st$pars$line_spacing$data
@@ -541,16 +575,16 @@
     pieces <- lapply(cells$txt, .forest_lines)
     cell <- rep(seq_along(pieces), lengths(pieces))
     piece_in <- .forest_piece_widths(pieces, cells)
-    fits <- piece_in <= pmax(room_in - safety_in, 0.01)[cell]
+    fits <- piece_in <= pmax(room_in - .forest_line_safety, 0.01)[cell]
     fits <- vapply(split(fits, factor(cell, seq_along(pieces))), all, logical(1))
     n <- pmax(lengths(pieces), 1)
     for (k in which(!fits)) {
       measure <- function(text) .forest_text_width(text, cells$pt[k], cells$bold[k], cells$family[k])
-      n[k] <- .forest_line_count(cells$txt[[k]], room_in[k], measure, safety_in)
+      n[k] <- .forest_line_count(cells$txt[[k]], room_in[k], measure)
     }
     lines[at] <- n
   }
-  list(lines = lines, pitch = size * 1.15 * spacing)
+  list(lines = lines, pitch = size * .get_default_forest_sizes()$line_height * spacing)
 }
 
 # Cells of part `p` holding text (outside `skip`, not merged away): positions, text, font size, face and family.
@@ -599,8 +633,8 @@
 
 # Lines a text needs in `room_in` inches, as Word and browsers wrap it: between words, and a word wider than the
 # room character by character. `measure` gives text widths in inches.
-.forest_line_count <- function(text, room_in, measure, safety_in = .forest_line_safety) {
-  limit_in <- max(room_in - safety_in, 0.01)
+.forest_line_count <- function(text, room_in, measure) {
+  limit_in <- max(room_in - .forest_line_safety, 0.01)
   room_in <- max(room_in, limit_in)
   n <- 0L
   for (piece in strsplit(text, "\n", fixed = TRUE)[[1]]) {
@@ -651,11 +685,11 @@
   lines
 }
 
-# Axis row: what ggplot2 needs for the axis, plus a 3pt stub of reference lines
-.forest_axis_height <- function(p_axis, stub_pt = 3) {
+# Axis row: what ggplot2 needs for the axis, plus the stub of reference lines above it (`axis_stub_pt`)
+.forest_axis_height <- function(p_axis) {
   .forest_measuring({
     g <- ggplot2::ggplotGrob(p_axis)
-    sum(grid::convertHeight(g$heights, "in", valueOnly = TRUE)) + stub_pt / 72
+    sum(grid::convertHeight(g$heights, "in", valueOnly = TRUE)) + .get_default_forest_sizes()$axis_stub_pt / 72
   })
 }
 
