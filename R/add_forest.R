@@ -212,7 +212,10 @@ add_forest <- function(x,
   })
 }
 
-.is_na_or_chr <- function(x, i, estimate, conf_low, conf_high) {
+# Checks that values are not character, NA, or exceed 999.99
+# in upper bound and estimate, lower bound is not checked as
+# it is a log axis
+.is_na_chr_large <- function(x, i, estimate, conf_low, conf_high) {
   any(c(
     is.na(x$table_body[[estimate]][i]),
     is.na(x$table_body[[conf_low]][i]),
@@ -221,7 +224,6 @@ add_forest <- function(x,
     is.character(x$table_body[[conf_low]][i]),
     is.character(x$table_body[[conf_high]][i]),
     x$table_body[[estimate]][i] > 999.99,
-    x$table_body[[conf_high]][i] > 999.99,
-    x$table_body[[conf_low]][i] > 999.99 # Needed?
+    x$table_body[[conf_high]][i] > 999.99
   ))
 }
