@@ -27,8 +27,6 @@
 #' @param table_engine `r lifecycle::badge("deprecated")`\cr crane renders tables
 #'   with flextable only, so this argument has no effect. The `"gt"` engine was
 #'   removed in crane 0.4.1 and gives an error.
-#' @param row_height (`numeric`)\cr
-#'   Height of a one-line body row, in inches. Default is `0.24`.
 #' @param total_width (`numeric`)\cr
 #'   Width of the whole table, in inches, for a table narrower (or wider) than the page.
 #'   Default is `NULL`.
@@ -36,6 +34,10 @@
 #'   Page size the table is made for, as in `citril::decorate_tlg()`: `"L6"` to `"L10"`
 #'   (landscape) or `"P6"` to `"P10"` (portrait). The table gets its font size and width.
 #'   Default is `NULL`.
+#' @param row_height (`numeric`)\cr
+#'   Height of a one-line body row, in inches. Default is `0.24`.
+#'   It is not recommend changing this unless the plot needs
+#'   non-standard customisation.
 #'
 #' @details
 #' Set `pagesize` to the page size used with `citril::decorate_tlg()`, e.g.
@@ -104,9 +106,9 @@ add_forest <- function(x,
                        after = starts_with("p.value"),
                        header_spaces = lifecycle::deprecated(),
                        table_engine = lifecycle::deprecated(),
-                       row_height = 0.24,
                        total_width = NULL,
-                       pagesize = NULL) {
+                       pagesize = NULL,
+                       row_height = 0.24) {
   set_cli_abort_call()
   # drawing and measuring open and close devices, which makes another one active
   device <- grDevices::dev.cur()

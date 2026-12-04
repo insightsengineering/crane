@@ -13,9 +13,9 @@ add_forest(
   after = starts_with("p.value"),
   header_spaces = lifecycle::deprecated(),
   table_engine = lifecycle::deprecated(),
-  row_height = 0.24,
   total_width = NULL,
-  pagesize = NULL
+  pagesize = NULL,
+  row_height = 0.24
 )
 }
 \arguments{
@@ -50,9 +50,6 @@ labels are positioned geometrically and this argument has no effect.}
 with flextable only, so this argument has no effect. The \code{"gt"} engine was
 removed in crane 0.4.1 and gives an error.}
 
-\item{row_height}{(\code{numeric})\cr
-Height of a one-line body row, in inches. Default is \code{0.24}.}
-
 \item{total_width}{(\code{numeric})\cr
 Width of the whole table, in inches, for a table narrower (or wider) than the page.
 Default is \code{NULL}.}
@@ -61,6 +58,11 @@ Default is \code{NULL}.}
 Page size the table is made for, as in \code{citril::decorate_tlg()}: \code{"L6"} to \code{"L10"}
 (landscape) or \code{"P6"} to \code{"P10"} (portrait). The table gets its font size and width.
 Default is \code{NULL}.}
+
+\item{row_height}{(\code{numeric})\cr
+Height of a one-line body row, in inches. Default is \code{0.24}.
+It is not recommend changing this unless the plot needs
+non-standard customisation.}
 }
 \value{
 A \code{tbl_forest}/\code{flextable} object with a forest plot column.
