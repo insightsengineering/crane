@@ -2,26 +2,16 @@
 
 ## Forest plots
 
-`add_forest()` has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to a citril page, and `adjust_forest_widths()` redraws the plot after the table is decorated or its column widths change. (#270)
+`add_forest()` has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and `adjust_forest_widths()` redraws the plot after the table is decorated or its column widths change. (#270)
 
-Use the same page size in `add_forest()` and `citril::decorate_tlg()`, and redraw after decorating:
+Set `pagesize` to the page size the table is decorated for, and call `adjust_forest_widths()` after decorating it.
 
-```r
-tbl |>
-  add_forest(pagesize = "L8") |>
-  citril::decorate_tlg(
-    main = "Title", footnote = "Footnote", sup_footnote = "Run information", pagesize = "L8"
-  ) |>
-  adjust_forest_widths() |>
-  citril::export_tlg(file = "forest.docx")
-```
-
-* New `pagesize`, `total_width` and `row_height` arguments fit the table to a citril page with exact row heights, so each CI lines up with its row.
+* New `pagesize`, `total_width` and `row_height` arguments fit the table to its page with exact row heights, so each CI lines up with its row.
 * Without `pagesize` or `total_width` the table uses autofit setting, so Word sets its column widths; `add_forest()` says so once per session.
-* New `adjust_forest_widths()` redraws the forest plot after the table changes, e.g. after `citril::decorate_tlg()` or `citril::set_column_widths()`.
+* New `adjust_forest_widths()` redraws the forest plot after the table changes, e.g. after it is decorated or its column widths change.
 * The forest plot is drawn as one picture (one per row if the table is taller than the page).
 * The header is drawn on the plot's scale; `header_spaces` is deprecated.
-* The plots fit their column in Word, LibreOffice and HTML. Export with `citril::export_tlg()`.
+* The plots fit their column in Word, LibreOffice and HTML.
 * Warns once per session if `{magick}` is missing (needed for PDF, PNG and SVG export).
 * Returns a `c("tbl_forest", "flextable")` object.
 * The `table_engine` argument of `add_forest()` is deprecated, as crane renders tables with flextable only; `table_engine = "gt"` errors. (#271)
