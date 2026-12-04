@@ -61,7 +61,7 @@ Default is \code{NULL}.}
 
 \item{row_height}{(\code{numeric})\cr
 Height of a one-line body row, in inches. Default is \code{0.24}.
-It is not recommend changing this unless the plot needs
+It is not recommended changing this unless the plot needs
 non-standard customisation.}
 }
 \value{
