@@ -31,8 +31,8 @@
 #'   Width of the whole table, in inches, for a table narrower (or wider) than the page.
 #'   Default is `NULL`.
 #' @param pagesize (`string`)\cr
-#'   Page size the table is made for, as in `citril::decorate_tlg()`: `"L6"` to `"L10"`
-#'   (landscape) or `"P6"` to `"P10"` (portrait). The table gets its font size and width.
+#'   Page size the table is made for: `"L6"` to `"L10"` (landscape) or `"P6"` to `"P10"`
+#'   (portrait). The table gets its font size and width.
 #'   Default is `NULL`.
 #' @param row_height (`numeric`)\cr
 #'   Height of a one-line body row, in inches. Default is `0.24`.
@@ -40,18 +40,15 @@
 #'   non-standard customisation.
 #'
 #' @details
-#' Set `pagesize` to the page size used with `citril::decorate_tlg()`, e.g.
-#' `"L8"`, to fit the table to the page.
+#' Set `pagesize` to the page size the table is decorated for, e.g. `"L8"`, to
+#' fit the table to the page.
 #'
 #' The forest plot is drawn as one picture, with each confidence interval in
 #' line with its row. A table too long for one page gets one picture per row.
 #'
-#' If you change the column widths or fonts afterwards, e.g. with
-#' `citril::decorate_tlg()` or `citril::set_column_widths()`, call
-#' [adjust_forest_widths()] to redraw the plot. Add or remove rows in the
-#' gtsummary table before calling `add_forest()`.
-#'
-#' Export to Word with `citril::export_tlg()`.
+#' If you change the column widths or fonts afterwards, e.g. when decorating
+#' the table, call [adjust_forest_widths()] to redraw the plot. Add or remove
+#' rows in the gtsummary table before calling `add_forest()`.
 #'
 #' @return A `tbl_forest`/`flextable` object with a forest plot column.
 #'   Exporting it to PDF, PNG or SVG requires the `{magick}` package; without it
