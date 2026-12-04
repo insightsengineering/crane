@@ -341,11 +341,11 @@
   if (given) {
     cli::cli_warn(c(msg, "i" = "{.arg total_width} is kept, so the table runs into the page margins."))
   } else {
-    hint <- "Set narrower widths, e.g. with {.arg total_width} or {.fun citril::set_column_widths}."
+    hint <- "Set narrower widths, e.g. with {.arg total_width}."
     if (autofit) {
       hint <- paste(
         "Word narrows an autofit table to the page, and the exact row heights cut off the text that then wraps.",
-        "Set the widths, e.g. with {.arg total_width} or {.fun citril::set_column_widths}."
+        "Set the widths, e.g. with {.arg total_width}."
       )
     }
     .forest_warn_once(c(msg, "i" = hint), id = sprintf("crane_forest_wider_%s_%s_%.3f", pagesize, autofit, table_width))
