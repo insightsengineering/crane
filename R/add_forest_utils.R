@@ -166,7 +166,9 @@
 # Plots ---------------------------------------------------------------------------
 
 # CIs of body rows `rows`, each centred in its band of `heights`, over the reference lines
-.forest_rows_plot <- function(forest, rows, heights, sizes) {
+.forest_rows_plot <- function(forest, rows, heights, sizes, xintercept_right = 1, xintercept_left = 0.2) {
+  check_numeric(xintercept_right)
+  check_numeric(xintercept_left)
   d <- forest$data[rows, , drop = FALSE]
   d$y <- cumsum(heights) - heights / 2
   d$dot <- ifelse(is.na(d$pvalue), sizes$dot_base, sizes$dot_max * d$pvalue)
@@ -176,8 +178,8 @@
       width = 0, linewidth = sizes$errorbar_size, orientation = "y"
     ) +
     ggplot2::geom_vline(xintercept = forest$mean_estimate, linetype = "dashed", linewidth = sizes$line_ref) +
-    ggplot2::geom_vline(xintercept = 1, linewidth = sizes$line_ref) +
-    ggplot2::geom_vline(xintercept = 0.2, linewidth = sizes$line_ref) +
+    ggplot2::geom_vline(xintercept = xintercept_right, linewidth = sizes$line_ref) +
+    ggplot2::geom_vline(xintercept = xintercept_left, linewidth = sizes$line_ref) +
     ggplot2::geom_point(ggplot2::aes(y = .data$y, x = .data$estimate, size = .data$dot),
       shape = 21, fill = "white", stroke = sizes$stroke
     ) +
