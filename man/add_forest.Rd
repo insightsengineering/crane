@@ -85,10 +85,6 @@ If you change the column widths or fonts afterwards, e.g. when decorating
 the table, call \code{\link[=adjust_forest_widths]{adjust_forest_widths()}} to redraw the plot. Add or remove
 rows in the gtsummary table before calling \code{add_forest()}.
 }
-\note{
-Output from \code{{tlg.templates}} errors when exported to PDF; export it to
-docx, PNG, or SVG instead.
-}
 \examples{
 # Simple example ------------------------------------------------------------
 trial |>
