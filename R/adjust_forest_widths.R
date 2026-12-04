@@ -2,9 +2,9 @@
 #'
 #' @description
 #' Sets new column widths, if given, and redraws the forest plot of
-#' [add_forest()] for the table as it is now, e.g. after
-#' `citril::decorate_tlg()` added titles and footnotes and changed the fonts,
-#' or after `citril::set_column_widths()`. Only the forest column is redrawn:
+#' [add_forest()] for the table as it is now, e.g. after decoration added
+#' titles and footnotes and changed the fonts, or after the column widths
+#' changed. Only the forest column is redrawn:
 #' the decoration, other edits and every attribute of `x` are kept. The
 #' pictures are redrawn only when they would change, or when their files are
 #' gone (e.g. a table read back with [readRDS()] in a new session).
@@ -21,8 +21,8 @@
 #'   size the table is made or decorated for.
 #'
 #' @details
-#' With `widths` or `total_width`, the table gets a fixed layout, as with
-#' `citril::set_column_widths()`. A table wider than its page warns.
+#' With `widths` or `total_width`, the table gets a fixed layout. A table
+#' wider than its page warns.
 #'
 #' The body rows must be the ones the plots were drawn for: when rows were
 #' added, removed or reordered after [add_forest()], it stops. Title and
@@ -34,8 +34,8 @@
 #' width, `c(min = 1.5, natural = 2.5)` inches. When the header labels do not
 #' fit the column, a warning gives the width they need.
 #'
-#' In HTML, each forest table gets its own CSS class, added to citril, so the
-#' pictures keep their drawn size and several forest tables can share a page.
+#' In HTML, each forest table gets its own CSS class, so the pictures keep
+#' their drawn size and several forest tables can share a page.
 #'
 #' @return `x`, with the widths set and the forest plot drawn for them.
 #'
