@@ -54,9 +54,6 @@
 #'   Exporting it to PDF, PNG or SVG requires the `{magick}` package; without it
 #'   the forest plot is left blank, with a warning.
 #'
-#' @note
-#' Output from `{tlg.templates}` errors when exported to PDF; export it to
-#' docx, PNG, or SVG instead.
 #'
 #' @seealso [adjust_forest_widths()] to fit the forest plot to new column widths.
 #'
