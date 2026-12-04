@@ -37,7 +37,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9010</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9011</span>
       </span>
     </div>
 
@@ -137,7 +137,7 @@ code is somewhat long, and we therefore created
 <code><a href="../reference/tbl_roche_summary.html">crane::tbl_roche_summary()</a></code>.</p>
 <p>To create the Roche standard demographics table, we simple call:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/adam.html" class="external-link">ADSL</a></span> <span class="op">|&gt;</span></span>
+<code class="sourceCode R"><span><span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/reference/adam.html" class="external-link">ADSL</a></span> <span class="op">|&gt;</span></span>
 <span>  <span class="fu"><a href="../reference/tbl_roche_summary.html">tbl_roche_summary</a></span><span class="op">(</span></span>
 <span>    by <span class="op">=</span> <span class="va">ARM</span>,</span>
 <span>    include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">AGE</span>, <span class="va">RACE</span><span class="op">)</span>,</span>
@@ -221,7 +221,7 @@ need the following code. As some of these steps are not the most
 straightforward, we created the <code><a href="../reference/tbl_roche_summary.html">tbl_roche_summary()</a></code>
 wrapper.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/adam.html" class="external-link">ADSL</a></span> <span class="op">|&gt;</span> </span>
+<code class="sourceCode R"><span><span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/reference/adam.html" class="external-link">ADSL</a></span> <span class="op">|&gt;</span> </span>
 <span>  <span class="fu"><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary</a></span><span class="op">(</span></span>
 <span>    by <span class="op">=</span> <span class="va">ARM</span>, </span>
 <span>    include <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="va">AGE</span>, <span class="va">RACE</span><span class="op">)</span>,</span>

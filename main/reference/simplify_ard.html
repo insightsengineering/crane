@@ -38,7 +38,7 @@ cards::compare_ard()."><meta property="og:image" content="https://insightsengine
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9010</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9011</span>
       </span>
     </div>
 
@@ -88,10 +88,10 @@ cards::compare_ard()."><meta property="og:image" content="https://insightsengine
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_strata_nested_stack.html" class="external-link">gtsummary::tbl_strata_nested_stack()</a></code>) return one ARD per stratum from
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/gather_ard.html" class="external-link">gtsummary::gather_ard()</a></code>, with the stratum recorded only in the list names.
 <code>simplify_ard()</code> adds each stratum as a group column, numbered as
-<code><a href="https://pharmaverse.github.io/cards/latest-tag/reference/ard_strata.html" class="external-link">cards::ard_strata()</a></code> does: the groups of the table keep their numbers and
+<code><a href="https://pharmaverse.github.io/cards/reference/ard_strata.html" class="external-link">cards::ard_strata()</a></code> does: the groups of the table keep their numbers and
 the strata take the numbers after the highest one, in the order of <code>strata</code>.
 The strata of a nested call come before those of the call around it, as
-with nested <code><a href="https://pharmaverse.github.io/cards/latest-tag/reference/ard_strata.html" class="external-link">cards::ard_strata()</a></code> calls. A stratum lands in the same column
+with nested <code><a href="https://pharmaverse.github.io/cards/reference/ard_strata.html" class="external-link">cards::ard_strata()</a></code> calls. A stratum lands in the same column
 everywhere in the table.</p>
 <p>The strata levels of <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_strata.html" class="external-link">gtsummary::tbl_strata()</a></code> tables keep their type (e.g.
 factor or numeric). <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_strata_nested_stack.html" class="external-link">gtsummary::tbl_strata_nested_stack()</a></code> tables and lists
@@ -104,7 +104,7 @@ the <code>tbl_ids</code> of the stack, or the position of the piece, as level.</
 <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_split_by.html" class="external-link">gtsummary::tbl_split_by_columns()</a></code>) carry a full copy of the ARD in every
 piece. These copies are removed.</p>
 <p>The result can be compared with an independently derived ARD using
-<code><a href="https://pharmaverse.github.io/cards/latest-tag/reference/compare_ard.html" class="external-link">cards::compare_ard()</a></code>.</p>
+<code><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">cards::compare_ard()</a></code>.</p>
     </div>
 
     <div id="ref-usage">
@@ -142,23 +142,23 @@ of the table is an error.</p>
 <code>stat_name</code>. <code>context</code> is needed for tables that report two statistics with
 the same name for the same rows, e.g. subject and event counts in
 <code><a href="tbl_hierarchical_rate_and_count.html">tbl_hierarchical_rate_and_count()</a></code>. Pass the same keys to
-<code><a href="https://pharmaverse.github.io/cards/latest-tag/reference/compare_ard.html" class="external-link">cards::compare_ard()</a></code>, as column names (cards 0.9.0 does not accept a
+<code><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">cards::compare_ard()</a></code>, as column names (cards 0.9.0 does not accept a
 selection of columns there). With <code>ard_tbl</code> and <code>ard_qc</code> from the last
 example:</p>
 <p></p><div class="sourceCode r"><pre><code><span><span class="va">keys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span></span>
 <span>  <span class="va">ard_qc</span>,</span>
-<span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/selectors.html" class="external-link">all_ard_groups</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/selectors.html" class="external-link">all_ard_variables</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"context"</span>, <span class="st">"stat_name"</span></span>
+<span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/selectors.html" class="external-link">all_ard_groups</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/selectors.html" class="external-link">all_ard_variables</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"context"</span>, <span class="st">"stat_name"</span></span>
 <span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/compare_ard.html" class="external-link">compare_ard</a></span><span class="op">(</span><span class="va">ard_tbl</span>, <span class="va">ard_qc</span>, keys <span class="op">=</span> <span class="va">keys</span>, columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stat_label"</span>, <span class="st">"stat"</span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
+<span><span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">compare_ard</a></span><span class="op">(</span><span class="va">ard_tbl</span>, <span class="va">ard_qc</span>, keys <span class="op">=</span> <span class="va">keys</span>, columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stat_label"</span>, <span class="st">"stat"</span><span class="op">)</span><span class="op">)</span></span></code></pre><p></p></div>
 <p>Tools that need atomic columns (e.g. <code><a href="https://gowerc.github.io/diffdf/latest-tag/reference/diffdf.html" class="external-link">diffdf::diffdf()</a></code>) compare the
-statistics: filter them first, then use <code><a href="https://pharmaverse.github.io/cards/latest-tag/reference/unlist_ard_columns.html" class="external-link">cards::unlist_ard_columns()</a></code>. The
+statistics: filter them first, then use <code><a href="https://pharmaverse.github.io/cards/reference/unlist_ard_columns.html" class="external-link">cards::unlist_ard_columns()</a></code>. The
 <code>"attributes"</code> rows hold text and sometimes several values (e.g. the levels
 of a factor), so with them <code>stat</code> stays a list or turns into character.</p>
     </div>
 
     <div id="ref-examples">
     <h2>Examples</h2>
-    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">adlb</span> <span class="op">&lt;-</span> <span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/adam.html" class="external-link">ADLB</a></span> <span class="op">|&gt;</span></span></span>
+    <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="va">adlb</span> <span class="op">&lt;-</span> <span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/reference/adam.html" class="external-link">ADLB</a></span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/mutate.html" class="external-link">mutate</a></span><span class="op">(</span>AVISIT <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/trimws.html" class="external-link">trimws</a></span><span class="op">(</span><span class="va">AVISIT</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>    <span class="va">PARAMCD</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"SODIUM"</span>, <span class="st">"K"</span><span class="op">)</span>,</span></span>
@@ -173,7 +173,7 @@ of a factor), so with them <code>stat</code> stays a list or turns into characte
 <span class="r-in"><span>    <span class="va">.x</span>,</span></span>
 <span class="r-in"><span>    baseline_level <span class="op">=</span> <span class="st">"Baseline"</span>,</span></span>
 <span class="r-in"><span>    by <span class="op">=</span> <span class="st">"TRTA"</span>,</span></span>
-<span class="r-in"><span>    denominator <span class="op">=</span> <span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/adam.html" class="external-link">ADSL</a></span></span></span>
+<span class="r-in"><span>    denominator <span class="op">=</span> <span class="fu">cards</span><span class="fu">::</span><span class="va"><a href="https://pharmaverse.github.io/cards/reference/adam.html" class="external-link">ADSL</a></span></span></span>
 <span class="r-in"><span>  <span class="op">)</span>,</span></span>
 <span class="r-in"><span>  .combine_with <span class="op">=</span> <span class="st">"tbl_stack"</span>,</span></span>
 <span class="r-in"><span>  .combine_args <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>group_header <span class="op">=</span> <span class="cn">NULL</span>, quiet <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
@@ -207,7 +207,7 @@ of a factor), so with them <code>stat</code> stays a list or turns into characte
 <span class="r-in"><span><span class="co"># atomic columns, e.g. for diffdf: keep the statistics, then unlist</span></span></span>
 <span class="r-in"><span><span class="fu">simplify_ard</span><span class="op">(</span><span class="va">tbl</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">context</span> <span class="op">==</span> <span class="st">"summary"</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/unlist_ard_columns.html" class="external-link">unlist_ard_columns</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/unlist_ard_columns.html" class="external-link">unlist_ard_columns</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Removed 2 repeated copies of an ARD.</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Split tables, e.g. from `gtsummary::tbl_split_by_rows()`, carry a full copy</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span>   of the ARD in every piece.</span>
@@ -240,25 +240,25 @@ of a factor), so with them <code>stat</code> stays a list or turns into characte
 <span class="r-in"><span>  <span class="fu">simplify_ard</span><span class="op">(</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
 <span class="r-in"><span>  <span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">context</span> <span class="op">==</span> <span class="st">"summary"</span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
-<span class="r-in"><span><span class="va">ard_qc</span> <span class="op">&lt;-</span> <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/ard_strata.html" class="external-link">ard_strata</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span><span class="va">ard_qc</span> <span class="op">&lt;-</span> <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/ard_strata.html" class="external-link">ard_strata</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">adlb_wk2</span>,</span></span>
 <span class="r-in"><span>  .strata <span class="op">=</span> <span class="va">PARAM</span>,</span></span>
 <span class="r-in"><span>  .f <span class="op">=</span> \<span class="op">(</span><span class="va">df</span><span class="op">)</span> <span class="op">{</span></span></span>
-<span class="r-in"><span>    <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/ard_summary.html" class="external-link">ard_summary</a></span><span class="op">(</span></span></span>
+<span class="r-in"><span>    <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/ard_summary.html" class="external-link">ard_summary</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>      <span class="va">df</span>,</span></span>
 <span class="r-in"><span>      by <span class="op">=</span> <span class="va">TRTA</span>,</span></span>
 <span class="r-in"><span>      variables <span class="op">=</span> <span class="va">AVAL</span>,</span></span>
-<span class="r-in"><span>      statistic <span class="op">=</span> <span class="op">~</span> <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/summary_functions.html" class="external-link">continuous_summary_fns</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"median"</span>, <span class="st">"min"</span>, <span class="st">"max"</span><span class="op">)</span><span class="op">)</span></span></span>
+<span class="r-in"><span>      statistic <span class="op">=</span> <span class="op">~</span> <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/summary_functions.html" class="external-link">continuous_summary_fns</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"mean"</span>, <span class="st">"sd"</span>, <span class="st">"median"</span>, <span class="st">"min"</span>, <span class="st">"max"</span><span class="op">)</span><span class="op">)</span></span></span>
 <span class="r-in"><span>    <span class="op">)</span></span></span>
 <span class="r-in"><span>  <span class="op">}</span></span></span>
 <span class="r-in"><span><span class="op">)</span></span></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="va">keys</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/select.html" class="external-link">select</a></span><span class="op">(</span></span></span>
 <span class="r-in"><span>  <span class="va">ard_qc</span>,</span></span>
-<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/selectors.html" class="external-link">all_ard_groups</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/selectors.html" class="external-link">all_ard_variables</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"context"</span>, <span class="st">"stat_name"</span></span></span>
+<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/selectors.html" class="external-link">all_ard_groups</a></span><span class="op">(</span><span class="op">)</span>, <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/selectors.html" class="external-link">all_ard_variables</a></span><span class="op">(</span><span class="op">)</span>, <span class="st">"context"</span>, <span class="st">"stat_name"</span></span></span>
 <span class="r-in"><span><span class="op">)</span><span class="op">)</span></span></span>
-<span class="r-in"><span><span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/compare_ard.html" class="external-link">compare_ard</a></span><span class="op">(</span><span class="va">ard_tbl</span>, <span class="va">ard_qc</span>, keys <span class="op">=</span> <span class="va">keys</span>, columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stat_label"</span>, <span class="st">"stat"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
-<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/latest-tag/reference/compare_ard.html" class="external-link">is_ard_equal</a></span><span class="op">(</span><span class="op">)</span></span></span>
+<span class="r-in"><span><span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">compare_ard</a></span><span class="op">(</span><span class="va">ard_tbl</span>, <span class="va">ard_qc</span>, keys <span class="op">=</span> <span class="va">keys</span>, columns <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"stat_label"</span>, <span class="st">"stat"</span><span class="op">)</span><span class="op">)</span> <span class="op">|&gt;</span></span></span>
+<span class="r-in"><span>  <span class="fu">cards</span><span class="fu">::</span><span class="fu"><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">is_ard_equal</a></span><span class="op">(</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span> [1] TRUE</span>
 </code></pre></div>
     </div>
