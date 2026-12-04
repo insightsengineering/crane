@@ -55,8 +55,8 @@ Width of the whole table, in inches, for a table narrower (or wider) than the pa
 Default is \code{NULL}.}
 
 \item{pagesize}{(\code{string})\cr
-Page size the table is made for, as in \code{citril::decorate_tlg()}: \code{"L6"} to \code{"L10"}
-(landscape) or \code{"P6"} to \code{"P10"} (portrait). The table gets its font size and width.
+Page size the table is made for: \code{"L6"} to \code{"L10"} (landscape) or \code{"P6"} to \code{"P10"}
+(portrait). The table gets its font size and width.
 Default is \code{NULL}.}
 
 \item{row_height}{(\code{numeric})\cr
@@ -75,18 +75,15 @@ by \code{\link[=tbl_roche_subgroups]{tbl_roche_subgroups()}}. The forest plot vi
 for each subgroup in the table. The table is rendered with \code{flextable}.
 }
 \details{
-Set \code{pagesize} to the page size used with \code{citril::decorate_tlg()}, e.g.
-\code{"L8"}, to fit the table to the page.
+Set \code{pagesize} to the page size the table is decorated for, e.g. \code{"L8"}, to
+fit the table to the page.
 
 The forest plot is drawn as one picture, with each confidence interval in
 line with its row. A table too long for one page gets one picture per row.
 
-If you change the column widths or fonts afterwards, e.g. with
-\code{citril::decorate_tlg()} or \code{citril::set_column_widths()}, call
-\code{\link[=adjust_forest_widths]{adjust_forest_widths()}} to redraw the plot. Add or remove rows in the
-gtsummary table before calling \code{add_forest()}.
-
-Export to Word with \code{citril::export_tlg()}.
+If you change the column widths or fonts afterwards, e.g. when decorating
+the table, call \code{\link[=adjust_forest_widths]{adjust_forest_widths()}} to redraw the plot. Add or remove
+rows in the gtsummary table before calling \code{add_forest()}.
 }
 \note{
 Output from \code{{tlg.templates}} errors when exported to PDF; export it to
