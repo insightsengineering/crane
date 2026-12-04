@@ -14,6 +14,7 @@ reference:
       - tbl_roche_summary
       - tbl_shift
       - tbl_baseline_chg
+      - tbl_ada_summary
 
   - title: "Hierarchical Summary Tables"
     contents:
@@ -33,6 +34,11 @@ reference:
       - tbl_survfit_times
       - tbl_coxph
 
+  - title: "Response / Proportion Tables"
+    contents:
+      - tbl_proportion
+      - add_proportion_difference
+
   - title: "Mixed effect Models with Repeated Measures (MMRM) Tables"
     contents:
       - get_mmrm_results
@@ -42,7 +48,19 @@ reference:
   - title: "Pharmacokinetic Plots"
     contents:
       - gg_pkc_lineplot
+      - gg_pkc_boxplot
       - annotate_pkc_df
+
+  - title: "Pharmacokinetic Helpers"
+    contents:
+      - cv
+      - geom_cv
+      - geom_mean
+      - fmt_3sig
+      - fmt_pct
+      - pk_imputation_rules
+      - pk_param_metadata
+      - pk_param_sort
 
   - title: "Kaplan-Meier Plot"
     contents:
@@ -54,6 +72,7 @@ reference:
   - title: "Forest Plot"
     contents:
       - add_forest
+      - adjust_forest_widths
       - tbl_roche_subgroups
 
   - title: "Line Plots"
@@ -78,11 +97,17 @@ reference:
     contents:
       - tbl_rmpt
 
+  - title: "Analysis Results Data (ARD)"
+    contents:
+      - simplify_ard
+
   - title: "Styling"
     contents:
       - theme_gtsummary_roche
       - modify_header_rm_md
       - modify_zero_recode
+      - modify_split_caption
+      - add_label_column
       - add_blank_rows
       - label_roche
       - reverse_ci

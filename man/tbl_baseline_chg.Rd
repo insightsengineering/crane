@@ -43,7 +43,9 @@ Default is \code{NULL}.}
 \item{digits}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
 Specifies how summary statistics are rounded. Values may be either integer(s)
 or function(s). If not specified, default formatting is assigned
-via \code{assign_summary_digits()}. See below for details.}
+via \code{assign_summary_digits()}; percentages are formatted with
+\code{label_style_percent()} by default. See the 'digits argument' section of
+\code{\link[gtsummary:tbl_summary]{tbl_summary()}} for details.}
 
 \item{statistic}{(\code{formula})\cr
 Formula or list of formulas specifying the summary statistics to display.
@@ -67,7 +69,7 @@ String identifying the analysis values. Default is \code{'AVAL'}.}
 \item{change_variable}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
 String identifying the change from baseline values. Default is \code{'CHG'}.}
 
-\item{x}{(\code{tbl_summary}, \code{tbl_svysummary}, \code{tbl_continuous}, \code{tbl_custom_summary})\cr
+\item{x}{(\code{tbl_summary}, \code{tbl_svysummary}, \code{tbl_continuous}, \code{tbl_svycontinuous}, \code{tbl_custom_summary})\cr
 A stratified 'gtsummary' table}
 
 \item{last}{(scalar \code{logical})\cr
@@ -126,6 +128,12 @@ tbl_strata(
   .combine_with = "tbl_stack",
   .combine_args = list(group_header = NULL, quiet = TRUE)
 ) |>
-  tbl_split_by_rows(variable_level = ends_with("lbl"))
+  tbl_split_by_rows(variable_level = ends_with("lbl")) |>
+  # caption each page with its parameter and hide the split column
+  modify_split_caption(spl_col = "tbl_id1_lbl")
 \dontshow{\}) # examplesIf}
+}
+\seealso{
+\code{\link[=modify_split_caption]{modify_split_caption()}} to caption each page of a split table and
+hide the redundant split column.
 }

@@ -2,6 +2,7 @@
 
 S3method(add_difference_row,tbl_survfit_times)
 S3method(add_overall,tbl_baseline_chg)
+S3method(add_overall,tbl_hierarchical_incidence_rate)
 S3method(add_overall,tbl_hierarchical_rate_and_count)
 S3method(add_overall,tbl_hierarchical_rate_by_grade)
 S3method(add_overall,tbl_rmpt)
@@ -14,7 +15,11 @@ export(add_difference_row)
 export(add_forest)
 export(add_grade_column)
 export(add_hierarchical_count_row)
+export(add_label_column)
 export(add_overall)
+export(add_proportion_difference)
+export(add_proportion_odds_ratio)
+export(adjust_forest_widths)
 export(adjust_stat_columns_wrap)
 export(annotate_coxph)
 export(annotate_lineplot_df)
@@ -22,32 +27,44 @@ export(annotate_pkc_df)
 export(annotate_riskdf)
 export(annotate_surv_med)
 export(ard_tabulate_abnormal_by_baseline)
+export(cv)
 export(df_add_poolings)
 export(filter_hierarchical)
+export(fmt_3sig)
+export(fmt_pct)
 export(g_lineplot)
 export(g_lineplot_table)
+export(geom_cv)
+export(geom_mean)
 export(get_cox_pairwise_df)
 export(get_mmrm_results)
 export(gg_km)
 export(gg_lineplot)
 export(gg_mmrm_lineplot)
+export(gg_pkc_boxplot)
 export(gg_pkc_lineplot)
 export(label_roche_number)
 export(label_roche_percent)
 export(label_roche_pvalue)
 export(label_roche_ratio)
 export(modify_header_rm_md)
+export(modify_split_caption)
 export(modify_zero_recode)
+export(pk_imputation_rules)
+export(pk_param_metadata)
+export(pk_param_sort)
 export(preprocess_lineplot_data)
 export(process_survfit)
 export(remove_duplicate_keys)
 export(reverse_ci)
 export(reverse_rate_difference)
+export(simplify_ard)
 export(sort_hierarchical)
 export(style_roche_number)
 export(style_roche_percent)
 export(style_roche_pvalue)
 export(style_roche_ratio)
+export(tbl_ada_summary)
 export(tbl_ancova)
 export(tbl_baseline_chg)
 export(tbl_coxph)
@@ -58,6 +75,7 @@ export(tbl_hierarchical_rate_by_grade)
 export(tbl_listing)
 export(tbl_mmrm)
 export(tbl_null_report)
+export(tbl_proportion)
 export(tbl_rmpt)
 export(tbl_roche_subgroups)
 export(tbl_roche_summary)
@@ -71,33 +89,43 @@ import(glue)
 import(rlang)
 importFrom(broom,tidy)
 importFrom(cards,ard_tabulate_value)
-importFrom(cowplot,draw_plot)
-importFrom(cowplot,ggdraw)
-importFrom(cowplot,plot_grid)
-importFrom(dplyr,"%>%")
-importFrom(dplyr,across)
-importFrom(dplyr,all_of)
-importFrom(dplyr,any_of)
-importFrom(dplyr,contains)
-importFrom(dplyr,ends_with)
-importFrom(dplyr,everything)
-importFrom(dplyr,last_col)
-importFrom(dplyr,matches)
-importFrom(dplyr,mutate)
-importFrom(dplyr,num_range)
-importFrom(dplyr,starts_with)
-importFrom(dplyr,where)
-importFrom(gtsummary,add_difference_row)
-importFrom(gtsummary,add_overall)
-importFrom(gtsummary,filter_hierarchical)
-importFrom(gtsummary,sort_hierarchical)
+importFrom(cowplot,
+  draw_plot,
+  ggdraw,
+  plot_grid
+)
+importFrom(dplyr,
+  "%>%",
+  across,
+  all_of,
+  any_of,
+  contains,
+  ends_with,
+  everything,
+  last_col,
+  matches,
+  mutate,
+  num_range,
+  starts_with,
+  where
+)
+importFrom(gtsummary,
+  add_difference_row,
+  add_overall,
+  filter_hierarchical,
+  sort_hierarchical
+)
 importFrom(labeling,extended)
 importFrom(rlang,.data)
 importFrom(scales,label_comma)
-importFrom(stats,median)
-importFrom(stats,pchisq)
-importFrom(survival,Surv)
-importFrom(survival,coxph)
-importFrom(survival,survdiff)
+importFrom(stats,
+  median,
+  pchisq
+)
+importFrom(survival,
+  Surv,
+  coxph,
+  survdiff
+)
 importFrom(tidyr,pivot_wider)
 importFrom(utils,tail)

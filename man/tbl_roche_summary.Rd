@@ -41,10 +41,12 @@ See below for details.}
 \item{digits}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
 Specifies how summary statistics are rounded. Values may be either integer(s)
 or function(s). If not specified, default formatting is assigned
-via \code{assign_summary_digits()}. See below for details.}
+via \code{assign_summary_digits()}; percentages are formatted with
+\code{label_style_percent()} by default. See the 'digits argument' section of
+\code{\link[gtsummary:tbl_summary]{tbl_summary()}} for details.}
 
 \item{type}{(\code{\link[gtsummary:syntax]{formula-list-selector}})\cr
-Specifies the summary type. Accepted value are
+Specifies the summary type. Accepted values are
 \code{c("continuous", "continuous2", "categorical", "dichotomous")}.
 If not specified, default type is assigned via
 \code{assign_summary_type()}. See below for details.}
@@ -93,6 +95,9 @@ and placed on the row under the variable label/header.
 \item The default footnotes from \code{tbl_summary()} are removed.
 \item Cells with \code{"0 (0.0\%)"} are converted to \code{"0"} with \code{gtsummary::modify_post_fmt_fun()}.
 }
+}
+\details{
+For details on arguments, see \code{\link[gtsummary:tbl_summary]{gtsummary::tbl_summary()}}.
 }
 \examples{
 # Example 1 ----------------------------------

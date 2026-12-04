@@ -17,7 +17,7 @@
 #'
 #' @returns a 'gtsummary' table
 #'
-#' @examples
+#' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true")
 #' set.seed(1)
 #'
 #' # prepare sample data
@@ -49,6 +49,7 @@
 #' # coxph regression ----------------------------------------------------------
 #' # please use browser() inside .tbl_fun to check if the coxph model throws an error
 #' # and use tryCatch to modify the input/output accordingly
+#' \donttest{
 #' df_adtte |>
 #'   tbl_roche_subgroups(
 #'     rsp = status,
@@ -66,7 +67,7 @@
 #'       )
 #'   ) |>
 #'   modify_header(starts_with("estimate") ~ "**Hazard Ratio**")
-#'
+#' }
 #' @export
 tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_event = NULL) {
   set_cli_abort_call()
@@ -229,8 +230,14 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
     # Align variable name so tbl_ard_wide_summary treats them as one row
     ard_events$variable <- tte_var
 
-    ard_combined <- dplyr::bind_rows(ard_tte, ard_events) |>
-      dplyr::filter(.data$stat_name %in% c("N", "n", "median"))
+    # Both ARDs emit an "N" row; keep N/median from the time-to-event ARD and
+    # only the event count from the response ARD so each stat_name is unique.
+    # gtsummary (>= 2.6.0) collapses duplicate stat_name rows into a list column
+    # otherwise, which renders as literal `list("5")` strings.
+    ard_combined <- dplyr::bind_rows(
+      dplyr::filter(ard_tte, .data$stat_name %in% c("N", "median")),
+      dplyr::filter(ard_events, .data$stat_name == "n")
+    )
 
     out <- ard_combined |>
       gtsummary::tbl_ard_wide_summary(
