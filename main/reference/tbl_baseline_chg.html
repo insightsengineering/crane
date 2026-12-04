@@ -18,7 +18,7 @@ measurement of an Analysis Variable."><meta property="og:image" content="https:/
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9011</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9012</span>
       </span>
     </div>
 
@@ -120,7 +120,9 @@ Default is <code>NULL</code>.</p></dd>
 <dd><p>(<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/syntax.html" class="external-link">formula-list-selector</a></code>)<br>
 Specifies how summary statistics are rounded. Values may be either integer(s)
 or function(s). If not specified, default formatting is assigned
-via <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/assign_summary_digits.html" class="external-link">assign_summary_digits()</a></code>. See below for details.</p></dd>
+via <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/assign_summary_digits.html" class="external-link">assign_summary_digits()</a></code>; percentages are formatted with
+<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/label_style.html" class="external-link">label_style_percent()</a></code> by default. See the 'digits argument' section of
+<code><a href="https://www.danieldsjoberg.com/gtsummary/reference/tbl_summary.html" class="external-link">tbl_summary()</a></code> for details.</p></dd>
 
 
 <dt id="arg-statistic">statistic<a class="anchor" aria-label="anchor" href="#arg-statistic"></a></dt>
@@ -158,7 +160,7 @@ String identifying the change from baseline values. Default is <code>'CHG'</code
 
 
 <dt id="arg-x">x<a class="anchor" aria-label="anchor" href="#arg-x"></a></dt>
-<dd><p>(<code>tbl_summary</code>, <code>tbl_svysummary</code>, <code>tbl_continuous</code>, <code>tbl_custom_summary</code>)<br>
+<dd><p>(<code>tbl_summary</code>, <code>tbl_svysummary</code>, <code>tbl_continuous</code>, <code>tbl_svycontinuous</code>, <code>tbl_custom_summary</code>)<br>
 A stratified 'gtsummary' table</p></dd>
 
 
