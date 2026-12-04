@@ -35,9 +35,9 @@
 #'   "Wald, with continuity correction" interval from [stats::prop.test()]).
 #'   Default `TRUE`.
 #' @param test_correct (`flag`)\cr
-#'   Yates continuity correction for the chi-squared test p-value. Default
-#'   `FALSE`, matching the NEST 1.0 catalog (RSPT01). Has no effect on the
-#'   Fisher or CMH tests.
+#'   continuity correction for the chi-squared and stratified CMH test
+#'   p-values. Default `FALSE`, matching the NEST 1.0 catalog (RSPT01). Has no
+#'   effect on the Fisher test.
 #' @param header,diff_label,pvalue_label,ci_label (`string`)\cr
 #'   row labels. `header` defaults to `"Unstratified Analysis"` /
 #'   `"Stratified Analysis"`; `pvalue_label` and `ci_label` are derived from
@@ -271,7 +271,7 @@ add_proportion_difference <- function(x,
     ok <- stats::complete.cases(sub$.success, sub[[by]], sub[[strata]])
     sub <- sub[ok, , drop = FALSE]
     arr <- table(factor(sub$.success, levels = c(TRUE, FALSE)), sub[[by]], sub[[strata]])
-    mh <- stats::mantelhaen.test(arr, correct = FALSE, conf.level = conf.level)
+    mh <- stats::mantelhaen.test(arr, correct = test_correct, conf.level = conf.level)
     p_lvl <- mean(sub$.success[sub[[by]] == level], na.rm = TRUE)
     p_ref <- mean(sub$.success[sub[[by]] == reference], na.rm = TRUE)
     list(estimate = (p_lvl - p_ref) * 100, conf.low = NA_real_, conf.high = NA_real_, p.value = mh$p.value)

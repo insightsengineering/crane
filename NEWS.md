@@ -1,6 +1,6 @@
 # crane 0.4.0.9011
 
-* `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, matching `tern` (RSPT01). It previously took the `correct` argument, which is documented for the difference confidence interval, so the default p-value was continuity-corrected.
+* `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, matching `tern` (RSPT01) and SAS `PROC FREQ` `CMH`. The continuity correction for this p-value is now controlled by `test_correct` (default `FALSE`) instead of `correct`, which is documented for the difference confidence interval.
 
 * `gg_mmrm_lineplot()` now plots the estimates with their own sign. When the mean of the post-baseline estimates was positive, it negated every estimate and error bar while keeping the axis labels, so positive changes from baseline were drawn as negative ones. Add `ggplot2::scale_y_reverse()` to the returned plot to draw the y-axis from high to low values. (#334)
 

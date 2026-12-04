@@ -155,4 +155,14 @@ test_that("stratified p-value is the uncorrected CMH test, as in tern RSPT01", {
     sub$strata
   )
   expect_equal(pval, sprintf("%.6f", stats::mantelhaen.test(arr, correct = FALSE)$p.value))
+
+  tbl_corrected <- tbl_proportion(d, "rsp", "arm", value = TRUE) |>
+    add_proportion_difference(
+      reference = "Placebo", strata = "strata", test_correct = TRUE,
+      pvalue_fun = function(x) sprintf("%.6f", x)
+    )
+  pval_corrected <- tbl_corrected$table_body$stat_2[
+    tbl_corrected$table_body$label == "p-value (Cochran-Mantel-Haenszel Test)"
+  ]
+  expect_equal(pval_corrected, sprintf("%.6f", stats::mantelhaen.test(arr, correct = TRUE)$p.value))
 })
