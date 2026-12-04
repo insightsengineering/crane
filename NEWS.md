@@ -1,4 +1,4 @@
-# crane 0.4.0.9010
+# crane 0.4.0.9011
 
 * `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, matching `tern` (RSPT01). It previously took the `correct` argument, which is documented for the difference confidence interval, so the default p-value was continuity-corrected.
 
