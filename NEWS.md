@@ -18,7 +18,7 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 ## Other Updates
 
-* `annotate_lineplot_df()` and `annotate_pkc_df()` no longer error with `{gtsummary}` 2.7.0. (#342)
+* `annotate_lineplot_df()` and `annotate_pkc_df()` pass their statistic labels to `add_stat_label()` unnamed now, since `{gtsummary}` 2.7.0 deprecated names that do not match the statistics. (#342)
 
 * `tbl_roche_subgroups()` with `time_to_event` shows one `n` per arm now, instead of `list("5", "5")` with `{gtsummary}` 2.6.0 and later. (#292)
 
