@@ -24,6 +24,10 @@ reference:
       - add_hierarchical_count_row
       - ard_tabulate_abnormal_by_baseline
 
+  - title: "ANCOVA Tables"
+    contents:
+      - tbl_ancova
+
   - title: "Survival Analysis Tables"
     contents:
       - tbl_survfit_quantiles
@@ -68,6 +72,7 @@ reference:
   - title: "Forest Plot"
     contents:
       - add_forest
+      - adjust_forest_widths
       - tbl_roche_subgroups
 
   - title: "Line Plots"
