@@ -214,11 +214,23 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
     rsp_var <- vars[["rsp"]]
     tte_var <- vars[["time_to_event"]]
 
-    # N and median from the time-to-event variable
+    # N and KM median from the time-to-event variable; median via cardx::ard_survival_survfit.
     ard_tte <- cards::ard_continuous(
       dt,
       variables = dplyr::all_of(tte_var),
       stat_label = cards::everything() ~ list(N = "n")
+    ) |>
+      dplyr::filter(.data$stat_name %in% c("N", "median"))
+
+    y_expr <- glue::glue("survival::Surv({tte_var}, {rsp_var})")
+    km_median <- cardx::ard_survival_survfit(x = dt, y = y_expr, probs = 0.5) |>
+      dplyr::filter(.data$stat_name == "estimate") |>
+      dplyr::pull(.data$stat) |>
+      (\(x) x[[1]])()
+
+    ard_tte <- dplyr::mutate(
+      ard_tte,
+      stat = ifelse(.data$stat_name == "median", list(km_median), .data$stat)
     )
 
     # Event count from the response indicator
