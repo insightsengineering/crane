@@ -36,8 +36,8 @@
 #'   Default `TRUE`.
 #' @param test_correct (`flag`)\cr
 #'   continuity correction for the chi-squared and stratified CMH test
-#'   p-values. Default `FALSE`, matching the NEST 1.0 catalog (RSPT01). Has no
-#'   effect on the Fisher test.
+#'   p-values. Default `FALSE`, as in SAS `PROC FREQ` and the NEST 1.0 catalog
+#'   (RSPT01). Has no effect on the Fisher test.
 #' @param header,diff_label,pvalue_label,ci_label (`string`)\cr
 #'   row labels. `header` defaults to `"Unstratified Analysis"` /
 #'   `"Stratified Analysis"`; `pvalue_label` and `ci_label` are derived from

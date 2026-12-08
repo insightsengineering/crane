@@ -139,30 +139,21 @@ test_that("informative errors are raised", {
   )
 })
 
-test_that("stratified p-value is the uncorrected CMH test, as in tern RSPT01", {
-  d <- prop_data()
-  tbl <- tbl_proportion(d, "rsp", "arm", value = TRUE) |>
-    add_proportion_difference(
-      reference = "Placebo", strata = "strata",
-      pvalue_fun = function(x) sprintf("%.6f", x)
-    )
-  pval <- tbl$table_body$stat_2[tbl$table_body$label == "p-value (Cochran-Mantel-Haenszel Test)"]
-
-  sub <- d[d$arm %in% c("Placebo", "Low"), ]
-  arr <- table(
-    factor(sub$rsp, levels = c(TRUE, FALSE)),
-    factor(sub$arm, levels = c("Low", "Placebo")),
-    sub$strata
+test_that("stratified p-value is the uncorrected CMH test, as in SAS PROC FREQ", {
+  # SAS PROC FREQ gives p = 0.6417 for these counts (CMH example in CAMIS)
+  d <- data.frame(
+    arm = rep(rep(c("Placebo", "Xanomeline High Dose"), 2), times = c(40, 49, 12, 10)),
+    agegr1 = rep(c("65-80", "<65"), times = c(89, 22)),
+    sex = rep(rep(c("F", "M"), 4), times = c(20, 20, 25, 24, 8, 4, 4, 6))
   )
-  expect_equal(pval, sprintf("%.6f", stats::mantelhaen.test(arr, correct = FALSE)$p.value))
-
-  tbl_corrected <- tbl_proportion(d, "rsp", "arm", value = TRUE) |>
-    add_proportion_difference(
-      reference = "Placebo", strata = "strata", test_correct = TRUE,
-      pvalue_fun = function(x) sprintf("%.6f", x)
-    )
-  pval_corrected <- tbl_corrected$table_body$stat_2[
-    tbl_corrected$table_body$label == "p-value (Cochran-Mantel-Haenszel Test)"
-  ]
-  expect_equal(pval_corrected, sprintf("%.6f", stats::mantelhaen.test(arr, correct = TRUE)$p.value))
+  cmh_pvalue <- function(...) {
+    tbl <- tbl_proportion(d, "sex", "arm", value = "F") |>
+      add_proportion_difference(
+        reference = "Placebo", strata = "agegr1",
+        pvalue_fun = function(x) sprintf("%.4f", x), ...
+      )
+    tbl$table_body$stat_2[tbl$table_body$label == "p-value (Cochran-Mantel-Haenszel Test)"]
+  }
+  expect_equal(cmh_pvalue(), "0.6417")
+  expect_equal(cmh_pvalue(test_correct = TRUE), "0.7824")
 })
