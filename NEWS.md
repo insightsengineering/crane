@@ -1,4 +1,4 @@
-# crane 0.4.0.9012
+# crane 0.4.0.9013
 
 ## Forest plots
 
@@ -29,6 +29,8 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 * `add_grade_column()` now keeps the overall column label set by `add_overall()`, instead of resetting it to `"Overall"`. (#333)
 
 * Added `simplify_ard()` to flatten the ARD of a table, including stratified, stacked and split tables, into one ARD with the strata as group columns, ready for `cards::compare_ard()`. (#325)
+
+* Added `tbl_ancova()` for building ANCOVA tables with adjusted means and treatment-vs-control contrasts using `emmeans`. (#6)
 
 # crane 0.4.0
 
