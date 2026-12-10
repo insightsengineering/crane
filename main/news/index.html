@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9014</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9015</span>
       </span>
     </div>
 
@@ -61,9 +61,9 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.4.0.9014" id="crane-0409014">crane 0.4.0.9014<a class="anchor" aria-label="anchor" href="#crane-0409014"></a></h2>
+<h2 class="page-header" data-toc-text="0.4.0.9015" id="crane-0409015">crane 0.4.0.9015<a class="anchor" aria-label="anchor" href="#crane-0409015"></a></h2>
 <div class="section level3">
-<h3 id="forest-plots-0-4-0-9014">Forest plots<a class="anchor" aria-label="anchor" href="#forest-plots-0-4-0-9014"></a></h3>
+<h3 id="forest-plots-0-4-0-9015">Forest plots<a class="anchor" aria-label="anchor" href="#forest-plots-0-4-0-9015"></a></h3>
 <p><code><a href="../reference/add_forest.html">add_forest()</a></code> has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> redraws the plot after the table is decorated or its column widths change. (<a href="https://github.com/insightsengineering/crane/issues/270" class="external-link">#270</a>)</p>
 <p>Set <code>pagesize</code> to the page size the table is decorated for, and call <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> after decorating it.</p>
 <ul><li>New <code>pagesize</code>, <code>total_width</code> and <code>row_height</code> arguments fit the table to its page with exact row heights, so each CI lines up with its row.</li>
@@ -77,8 +77,9 @@
 <li>The <code>table_engine</code> argument of <code><a href="../reference/add_forest.html">add_forest()</a></code> is deprecated, as crane renders tables with flextable only; <code>table_engine = "gt"</code> errors. (<a href="https://github.com/insightsengineering/crane/issues/271" class="external-link">#271</a>)</li>
 </ul></div>
 <div class="section level3">
-<h3 id="other-updates-0-4-0-9014">Other Updates<a class="anchor" aria-label="anchor" href="#other-updates-0-4-0-9014"></a></h3>
-<ul><li><p><code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code> and <code><a href="../reference/annotate_pkc_df.html">annotate_pkc_df()</a></code> pass their statistic labels to <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_stat_label.html" class="external-link">add_stat_label()</a></code> unnamed now, since <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> 2.7.0 deprecated names that do not match the statistics. (<a href="https://github.com/insightsengineering/crane/issues/342" class="external-link">#342</a>)</p></li>
+<h3 id="other-updates-0-4-0-9015">Other Updates<a class="anchor" aria-label="anchor" href="#other-updates-0-4-0-9015"></a></h3>
+<ul><li><p><code><a href="../reference/add_proportion_difference.html">add_proportion_difference()</a></code> with <code>strata</code> now reports the Cochran-Mantel-Haenszel p-value without continuity correction, as SAS <code>PROC FREQ</code> and <a href="https://pharmaverse.github.io/tern/" class="external-link">tern</a> do. <code>test_correct</code> now controls this correction instead of <code>correct</code>. (<a href="https://github.com/insightsengineering/crane/issues/347" class="external-link">#347</a>)</p></li>
+<li><p><code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code> and <code><a href="../reference/annotate_pkc_df.html">annotate_pkc_df()</a></code> pass their statistic labels to <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_stat_label.html" class="external-link">add_stat_label()</a></code> unnamed now, since <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> 2.7.0 deprecated names that do not match the statistics. (<a href="https://github.com/insightsengineering/crane/issues/342" class="external-link">#342</a>)</p></li>
 <li><p><code><a href="../reference/tbl_roche_subgroups.html">tbl_roche_subgroups()</a></code> with <code>time_to_event</code> shows one <code>n</code> per arm now, instead of <code>list("5", "5")</code> with <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> 2.6.0 and later. (<a href="https://github.com/insightsengineering/crane/issues/292" class="external-link">#292</a>)</p></li>
 <li><p><code><a href="../reference/gg_mmrm_lineplot.html">gg_mmrm_lineplot()</a></code> now plots the estimates with their own sign. When the mean of the post-baseline estimates was positive, it negated every estimate and error bar while keeping the axis labels, so positive changes from baseline were drawn as negative ones. Add <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">ggplot2::scale_y_reverse()</a></code> to the returned plot to draw the y-axis from high to low values. (<a href="https://github.com/insightsengineering/crane/issues/334" class="external-link">#334</a>)</p></li>
 <li><p><code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_overall.html" class="external-link">add_overall()</a></code> on a <code><a href="../reference/tbl_hierarchical_rate_by_grade.html">tbl_hierarchical_rate_by_grade()</a></code> table now labels the overall column <code>"All Participants  \n(N = {N})"</code> by default, as the other crane <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_overall.html" class="external-link">add_overall()</a></code> methods do, instead of the gtsummary <code>"**Overall**"</code> default. (<a href="https://github.com/insightsengineering/crane/issues/333" class="external-link">#333</a>)</p></li>
