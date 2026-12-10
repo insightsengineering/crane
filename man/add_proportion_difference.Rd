@@ -56,9 +56,9 @@ continuity correction for the difference confidence interval (the
 Default \code{TRUE}.}
 
 \item{test_correct}{(\code{flag})\cr
-Yates continuity correction for the chi-squared test p-value. Default
-\code{FALSE}, matching the NEST 1.0 catalog (RSPT01). Has no effect on the
-Fisher or CMH tests.}
+continuity correction for the chi-squared and stratified CMH test
+p-values. Default \code{FALSE}, as in SAS \verb{PROC FREQ} and the NEST 1.0 catalog
+(RSPT01). Has no effect on the Fisher test.}
 
 \item{header, diff_label, pvalue_label, ci_label}{(\code{string})\cr
 row labels. \code{header} defaults to \code{"Unstratified Analysis"} /
