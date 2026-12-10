@@ -138,3 +138,22 @@ test_that("informative errors are raised", {
     error = TRUE
   )
 })
+
+test_that("stratified p-value is the uncorrected CMH test, as in SAS PROC FREQ", {
+  # SAS PROC FREQ gives p = 0.6417 for these counts (CMH example in CAMIS)
+  d <- data.frame(
+    arm = rep(rep(c("Placebo", "Xanomeline High Dose"), 2), times = c(40, 49, 12, 10)),
+    agegr1 = rep(c("65-80", "<65"), times = c(89, 22)),
+    sex = rep(rep(c("F", "M"), 4), times = c(20, 20, 25, 24, 8, 4, 4, 6))
+  )
+  cmh_pvalue <- function(...) {
+    tbl <- tbl_proportion(d, "sex", "arm", value = "F") |>
+      add_proportion_difference(
+        reference = "Placebo", strata = "agegr1",
+        pvalue_fun = function(x) sprintf("%.4f", x), ...
+      )
+    tbl$table_body$stat_2[tbl$table_body$label == "p-value (Cochran-Mantel-Haenszel Test)"]
+  }
+  expect_equal(cmh_pvalue(), "0.6417")
+  expect_equal(cmh_pvalue(test_correct = TRUE), "0.7824")
+})
