@@ -103,6 +103,21 @@ test_that("remove_duplicate_keys() works with unique and duplicated values", {
   expect_snapshot(w_duplicated_keys$table_body[seq(4), ]) # trt has duplicates, marker does not
 })
 
+test_that("remove_duplicate_keys() cascades across key hierarchy", {
+  # Regression test for #353: a child key shared across a parent boundary
+  # (e.g. same Visit for two different subjects) must be shown on the first
+  # row of the new parent, not suppressed.
+  df <- data.frame(
+    subject = c("S1", "S1", "S2", "S2"),
+    visit   = c("BL", "W1", "BL", "W1"),
+    result  = c(1, 2, 3, 4)
+  )
+  out <- tbl_listing(df) |>
+    remove_duplicate_keys(keys = c(subject, visit))
+
+  expect_snapshot(out$table_body)
+})
+
 test_that("remove_duplicate_keys() keeps the tbl_split class on a split table", {
   # Regression test for #301: the list branch used to return a bare list, so a
   # tbl_split lost its class and attributes.

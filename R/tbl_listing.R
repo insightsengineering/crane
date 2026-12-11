@@ -168,17 +168,20 @@ remove_duplicate_keys <- function(x, keys = NULL, value = NA) {
   cards::process_selectors(x$table_body, keys = {{ keys }})
   check_scalar(value)
 
-  # Create a new data frame with blank values for duplicates
+  # Cascade: show a child key whenever its own value or any parent key changes.
+  parent_changed <- rep(FALSE, nrow(x$table_body))
+
   for (kcol in keys) {
-    # Check if keys are unique
     if (anyDuplicated(x$table_body[kcol]) > 0L) {
       tmp_label_attr <- attr(x$table_body[[kcol]], "label") # not losing the label attribute
       kcol_vec <- as.character(x$table_body[[kcol]])
       attr(kcol_vec, "label") <- tmp_label_attr
       cur_key <- paste0("", kcol_vec) # used to force into a character vector
-      disp <- c(TRUE, utils::tail(cur_key, -1) != utils::head(cur_key, -1))
+      own_changed <- c(TRUE, utils::tail(cur_key, -1) != utils::head(cur_key, -1))
+      disp <- own_changed | parent_changed
       kcol_vec[!disp] <- value
       x$table_body[[kcol]] <- kcol_vec
+      parent_changed <- parent_changed | own_changed
     }
   }
 
