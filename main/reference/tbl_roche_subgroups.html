@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9015</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9016</span>
       </span>
     </div>
 
@@ -103,8 +103,11 @@ The stratified data frame is passed to this function.</p></dd>
 <dt id="arg-time-to-event">time_to_event<a class="anchor" aria-label="anchor" href="#arg-time-to-event"></a></dt>
 <dd><p>(<code><a href="https://dplyr.tidyverse.org/reference/dplyr_tidy_select.html" class="external-link">tidy-select</a></code>)<br>
 Variable to use in time-to-event analyses. If specified, the mid table
-shows n (subjects), Events (from <code>rsp</code>), and Median per arm instead of
-responder rates. The total column shows Total Events instead of Total n.</p></dd>
+shows n (subjects), Events (from <code>rsp</code>), and the Kaplan-Meier median per arm
+instead of responder rates. The total column shows Total Events instead of Total n.
+As in SAS <code>PROC LIFETEST</code>, the median is the first time the Kaplan-Meier curve
+drops below 0.5 (the midpoint of the step where it is exactly 0.5); when the curve
+never drops below 0.5 the median cannot be estimated and shows <code>"NE"</code>.</p></dd>
 
 </dl></div>
     <div id="value">
