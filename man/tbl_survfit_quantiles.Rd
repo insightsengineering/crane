@@ -67,6 +67,9 @@ a gtsummary table
 }
 \description{
 Create a gtsummary table with Kaplan-Meier estimated survival quantiles.
+As in SAS \verb{PROC LIFETEST}, the quantile \code{p} is the first time the curve drops
+below \code{1 - p} (the midpoint of the step where it is exactly \code{1 - p}); when the
+curve never drops below \code{1 - p}, the quantile cannot be estimated (\code{"NE"}).
 If you must further customize the way these results are presented,
 see the Details section below for the full details.
 }
@@ -78,6 +81,9 @@ But if you need to modify the appearance of this table, you may need to build
 it from ARDs.
 
 Here's the general outline for creating this table directly from ARDs.
+Note that \code{cardx::ard_survival_survfit()} uses \code{quantile.survfit()}: when the curve
+stays at \code{1 - p} until the last censored time, it returns the midpoint up to that
+time instead of \code{NA}.
 \enumerate{
 \item Create an ARD of survival quantiles using \code{cardx::ard_survival_survfit()}.
 \item Construct an ARD of the minimum and maximum survival times using \code{cards::ard_mvsummary()}.
