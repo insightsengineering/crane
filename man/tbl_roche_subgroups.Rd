@@ -26,8 +26,11 @@ The stratified data frame is passed to this function.}
 
 \item{time_to_event}{(\code{\link[dplyr:dplyr_tidy_select]{tidy-select}})\cr
 Variable to use in time-to-event analyses. If specified, the mid table
-shows n (subjects), Events (from \code{rsp}), and Median per arm instead of
-responder rates. The total column shows Total Events instead of Total n.}
+shows n (subjects), Events (from \code{rsp}), and the Kaplan-Meier median per arm
+instead of responder rates. The total column shows Total Events instead of Total n.
+As in SAS \verb{PROC LIFETEST}, the median is the first time the Kaplan-Meier curve
+drops below 0.5 (the midpoint of the step where it is exactly 0.5); when the curve
+never drops below 0.5 the median cannot be estimated and shows \code{"NE"}.}
 }
 \value{
 a 'gtsummary' table

@@ -1,6 +1,9 @@
 #' Survival Quantiles
 #'
 #' Create a gtsummary table with Kaplan-Meier estimated survival quantiles.
+#' As in SAS `PROC LIFETEST`, the quantile `p` is the first time the curve drops
+#' below `1 - p` (the midpoint of the step where it is exactly `1 - p`); when the
+#' curve never drops below `1 - p`, the quantile cannot be estimated (`"NE"`).
 #' If you must further customize the way these results are presented,
 #' see the Details section below for the full details.
 #'
@@ -40,6 +43,9 @@
 #' it from ARDs.
 #'
 #' Here's the general outline for creating this table directly from ARDs.
+#' Note that `cardx::ard_survival_survfit()` uses `quantile.survfit()`: when the curve
+#' stays at `1 - p` until the last censored time, it returns the midpoint up to that
+#' time instead of `NA`.
 #' 1. Create an ARD of survival quantiles using `cardx::ard_survival_survfit()`.
 #' 2. Construct an ARD of the minimum and maximum survival times using `cards::ard_mvsummary()`.
 #' 3. Combine the ARDs and build summary table with `gtsummary::tbl_ard_summary()`.
@@ -174,6 +180,14 @@ tbl_survfit_quantiles <- function(data,
   data <- data[stats::complete.cases(data[all.vars(form)]), ]
 
   # get survival quantiles -----------------------------------------------------
+  # the model cardx::ard_survival_survfit() fits, to find the quantiles SAS cannot estimate
+  fit <- cardx::construct_model(
+    data = data,
+    formula = form,
+    method = "survfit",
+    package = "survival",
+    method.args = !!method.args
+  )
   ard_surv_quantiles <-
     cardx::ard_survival_survfit(
       x = data,
@@ -182,6 +196,7 @@ tbl_survfit_quantiles <- function(data,
       probs = c(0.25, 0.50, 0.75),
       method.args = !!method.args
     ) |>
+    .set_unestimable_quantiles_na(fit = fit) |>
     cards::update_ard_fmt_fun(
       stat_names = c("estimate", "conf.low", "conf.high"),
       fmt_fun = estimate_fun
@@ -337,6 +352,37 @@ tbl_survfit_quantiles <- function(data,
   )
 
   if (isTRUE(is_cens)) "*" else ""
+}
+
+#' Set Kaplan-Meier Quantiles SAS Cannot Estimate to NA
+#'
+#' @param ard (`card`)\cr
+#'   ARD of survival quantiles from `cardx::ard_survival_survfit()`.
+#' @param fit (`survfit`)\cr
+#'   The model behind `ard`.
+#'
+#' @returns `ard`, with `NA` estimates for the quantiles SAS cannot estimate
+#'   (see `.is_km_quantile_estimable()`).
+#' @keywords internal
+#' @noRd
+.set_unestimable_quantiles_na <- function(ard, fit) {
+  # lowest point of each curve, named by its stratum level as in the ARD
+  min_surv <-
+    if (is.null(fit$strata)) {
+      c(..overall.. = min(fit$surv))
+    } else {
+      tapply(fit$surv, rep(sub("^[^=]*=", "", names(fit$strata)), fit$strata), min)
+    }
+  is_estimate <- ard$variable == "prob" & ard$stat_name == "estimate"
+  level <-
+    if ("group1_level" %in% names(ard)) {
+      as.character(unlist(ard$group1_level[is_estimate]))
+    } else {
+      "..overall.."
+    }
+  estimable <- .is_km_quantile_estimable(min_surv[level], unlist(ard$variable_level[is_estimate]))
+  ard$stat[which(is_estimate)[estimable %in% FALSE]] <- list(NA_real_)
+  ard
 }
 
 #' @export

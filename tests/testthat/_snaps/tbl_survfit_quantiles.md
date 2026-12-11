@@ -86,3 +86,15 @@
       4 25% and 75%-ile            70.0, NE                       14.0, 58.0                      19.0, 80.0                    22.0, NE
       5           Range       1.0 to 198.0*                    1.0 to 189.0*                   1.0 to 190.0*               1.0 to 198.0*
 
+# tbl_survfit_quantiles() shows NE for quantiles SAS PROC LIFETEST cannot estimate
+
+    Code
+      as.data.frame(tbl)
+    Output
+                          A  \n(N = 4) B  \n(N = 4)
+      1   Time to event           <NA>         <NA>
+      2          Median             NE          6.5
+      3          95% CI     (10.0, NE)    (5.0, NE)
+      4 25% and 75%-ile       48.5, NE     5.5, 7.5
+      5           Range 10.0 to 118.0*   5.0 to 8.0
+

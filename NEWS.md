@@ -1,4 +1,4 @@
-# crane 0.4.0.9015
+# crane 0.4.0.9016
 
 ## Forest plots
 
@@ -17,6 +17,10 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 * The `table_engine` argument of `add_forest()` is deprecated, as crane renders tables with flextable only; `table_engine = "gt"` errors. (#271)
 
 ## Other Updates
+
+* `tbl_roche_subgroups()` with `time_to_event` shows the Kaplan-Meier median per arm now, as SAS `PROC LIFETEST` does, instead of the arithmetic median of the times. A median that cannot be estimated shows "NE". (#350)
+
+* `tbl_survfit_quantiles()` shows "NE" now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS `PROC LIFETEST` does, instead of the midpoint up to that time. (#351)
 
 * `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, as SAS `PROC FREQ` and `{tern}` do. `test_correct` now controls this correction instead of `correct`. (#347)
 
