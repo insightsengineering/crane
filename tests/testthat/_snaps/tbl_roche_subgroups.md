@@ -38,3 +38,18 @@
       7 2         time    X1      2        2          1          9.0        3         
       # i 3 more variables: stat_2_2_2 <chr>, stat_3_2_2 <chr>, stat_0_3 <chr>
 
+# tbl_roche_subgroups(time_to_event) shows the Kaplan-Meier median as SAS PROC LIFETEST (#350)
+
+    Code
+      as.data.frame(dplyr::select(rows, "label_1", "stat_0_1", "stat_1_1_2",
+        "stat_2_1_2", "stat_3_1_2", "stat_1_2_2", "stat_2_2_2", "stat_3_2_2"))
+    Output
+                 label_1 stat_0_1 stat_1_1_2 stat_2_1_2 stat_3_1_2 stat_1_2_2
+      1 All Participants        9          8          4       53.5          8
+      2                I        3          4          2       11.5          4
+      3               II        6          4          2         NE          4
+        stat_2_2_2 stat_3_2_2
+      1          5        7.5
+      2          1         NE
+      3          4        6.5
+

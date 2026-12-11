@@ -12,8 +12,11 @@
 #'   Variables to perform stratified analyses for.
 #' @param time_to_event ([`tidy-select`][dplyr::dplyr_tidy_select])\cr
 #'   Variable to use in time-to-event analyses. If specified, the mid table
-#'   shows n (subjects), Events (from `rsp`), and Median per arm instead of
-#'   responder rates. The total column shows Total Events instead of Total n.
+#'   shows n (subjects), Events (from `rsp`), and the Kaplan-Meier median per arm
+#'   instead of responder rates. The total column shows Total Events instead of Total n.
+#'   As in SAS `PROC LIFETEST`, the median is the first time the Kaplan-Meier curve
+#'   drops below 0.5 (the midpoint of the step where it is exactly 0.5); when the curve
+#'   never drops below 0.5 the median cannot be estimated and shows `"NE"`.
 #'
 #' @returns a 'gtsummary' table
 #'
@@ -214,24 +217,16 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
     rsp_var <- vars[["rsp"]]
     tte_var <- vars[["time_to_event"]]
 
-    # N and KM median from the time-to-event variable; median via cardx::ard_survival_survfit.
+    # n of the time-to-event variable and its Kaplan-Meier median, in place of the
+    # arithmetic median
     ard_tte <- cards::ard_continuous(
       dt,
       variables = dplyr::all_of(tte_var),
+      statistic = cards::everything() ~ cards::continuous_summary_fns(c("N", "median")),
       stat_label = cards::everything() ~ list(N = "n")
     ) |>
-      dplyr::filter(.data$stat_name %in% c("N", "median"))
-
-    y_expr <- glue::glue("survival::Surv({tte_var}, {rsp_var})")
-    km_median <- cardx::ard_survival_survfit(x = dt, y = y_expr, probs = 0.5) |>
-      dplyr::filter(.data$stat_name == "estimate") |>
-      dplyr::pull(.data$stat) |>
-      (\(x) x[[1]])()
-
-    ard_tte <- dplyr::mutate(
-      ard_tte,
-      stat = ifelse(.data$stat_name == "median", list(km_median), .data$stat)
-    )
+      cards::update_ard_fmt_fun(stat_names = "median", fmt_fun = label_roche_number(digits = 1))
+    ard_tte$stat[ard_tte$stat_name == "median"] <- list(.calc_km_median(dt[[tte_var]], dt[[rsp_var]]))
 
     # Event count from the response indicator
     ard_events <- cards::ard_tabulate_value(
@@ -242,12 +237,12 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
     # Align variable name so tbl_ard_wide_summary treats them as one row
     ard_events$variable <- tte_var
 
-    # Both ARDs emit an "N" row; keep N/median from the time-to-event ARD and
-    # only the event count from the response ARD so each stat_name is unique.
-    # gtsummary (>= 2.6.0) collapses duplicate stat_name rows into a list column
-    # otherwise, which renders as literal `list("5")` strings.
+    # Both ARDs emit an "N" row; keep only the event count from the response ARD
+    # so each stat_name is unique. gtsummary (>= 2.6.0) collapses duplicate
+    # stat_name rows into a list column otherwise, which renders as literal
+    # `list("5")` strings.
     ard_combined <- dplyr::bind_rows(
-      dplyr::filter(ard_tte, .data$stat_name %in% c("N", "median")),
+      ard_tte,
       dplyr::filter(ard_events, .data$stat_name == "n")
     )
 
@@ -275,4 +270,26 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
   }
 
   out
+}
+
+#' Kaplan-Meier median survival time as in SAS PROC LIFETEST
+#'
+#' The first time the curve drops below 0.5, or the midpoint of the step where it
+#' is exactly 0.5. When the curve never drops below 0.5 the median cannot be
+#' estimated; `quantile.survfit()` would return the midpoint of the last step
+#' instead, up to the last censored time.
+#'
+#' @param time (`numeric`)\cr time to event.
+#' @param event (`numeric` or `logical`)\cr event indicator.
+#'
+#' @returns a number, `NA` when the median cannot be estimated.
+#' @keywords internal
+#' @noRd
+.calc_km_median <- function(time, event) {
+  fit <- survival::survfit(survival::Surv(time, event) ~ 1)
+  # same tolerance as quantile.survfit() for a step exactly at 0.5
+  if (!any(fit$surv < 0.5 - sqrt(.Machine$double.eps))) {
+    return(NA_real_)
+  }
+  unname(stats::quantile(fit, probs = 0.5, conf.int = FALSE))
 }
