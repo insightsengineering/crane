@@ -272,23 +272,18 @@ tbl_roche_subgroups <- function(data, rsp, by, subgroups, .tbl_fun, time_to_even
   out
 }
 
-#' Kaplan-Meier median survival time as in SAS PROC LIFETEST
-#'
-#' The first time the curve drops below 0.5, or the midpoint of the step where it
-#' is exactly 0.5. When the curve never drops below 0.5 the median cannot be
-#' estimated; `quantile.survfit()` would return the midpoint of the last step
-#' instead, up to the last censored time.
+#' Kaplan-Meier Median as in SAS PROC LIFETEST
 #'
 #' @param time (`numeric`)\cr time to event.
 #' @param event (`numeric` or `logical`)\cr event indicator.
 #'
-#' @returns a number, `NA` when the median cannot be estimated.
+#' @returns a number, `NA` when SAS cannot estimate the median
+#'   (see `.is_km_quantile_estimable()`).
 #' @keywords internal
 #' @noRd
 .calc_km_median <- function(time, event) {
   fit <- survival::survfit(survival::Surv(time, event) ~ 1)
-  # same tolerance as quantile.survfit() for a step exactly at 0.5
-  if (!any(fit$surv < 0.5 - sqrt(.Machine$double.eps))) {
+  if (!.is_km_quantile_estimable(min(fit$surv), probs = 0.5)) {
     return(NA_real_)
   }
   unname(stats::quantile(fit, probs = 0.5, conf.int = FALSE))

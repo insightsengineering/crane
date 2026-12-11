@@ -20,6 +20,8 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 * `tbl_roche_subgroups()` with `time_to_event` shows the Kaplan-Meier median per arm now, as SAS `PROC LIFETEST` does, instead of the arithmetic median of the times. A median that cannot be estimated shows "NE". (#350)
 
+* `tbl_survfit_quantiles()` shows "NE" now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS `PROC LIFETEST` does, instead of the midpoint up to that time. (#351)
+
 * `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, as SAS `PROC FREQ` and `{tern}` do. `test_correct` now controls this correction instead of `correct`. (#347)
 
 * `annotate_lineplot_df()` and `annotate_pkc_df()` pass their statistic labels to `add_stat_label()` unnamed now, since `{gtsummary}` 2.7.0 deprecated names that do not match the statistics. (#342)
