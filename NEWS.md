@@ -24,6 +24,10 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 * `tbl_roche_subgroups()` with `time_to_event` shows one `n` per arm now, instead of `list("5", "5")` with `{gtsummary}` 2.6.0 and later. (#292)
 
+* `tbl_hierarchical_rate_and_count()` now adds the zero-rows for unobserved factor levels with `cards::complete_ard_hierarchical()`: they are sorted with the observed levels instead of appended at the end of the table, and the ARDs in `$cards` include them. (#345)
+
+* `tbl_hierarchical_rate_and_count()` now errors on data with no rows and points to `tbl_null_report()`, instead of building a table of zero-rows when the first variable is a factor. (#345)
+
 * `gg_mmrm_lineplot()` now plots the estimates with their own sign. When the mean of the post-baseline estimates was positive, it negated every estimate and error bar while keeping the axis labels, so positive changes from baseline were drawn as negative ones. Add `ggplot2::scale_y_reverse()` to the returned plot to draw the y-axis from high to low values. (#334)
 
 * `add_overall()` on a `tbl_hierarchical_rate_by_grade()` table now labels the overall column `"All Participants  \n(N = {N})"` by default, as the other crane `add_overall()` methods do, instead of the gtsummary `"**Overall**"` default. (#333)
