@@ -98,7 +98,20 @@ add_difference_row.tbl_survfit_times <- function(x,
       times = as.numeric(variable),
       conf.level = conf.level
     ) |>
-      dplyr::filter(!.data$stat_name %in% c("method", "reference_level"))
+      dplyr::filter(!.data$stat_name %in% c("method", "reference_level")) |>
+      # cardx computes reference − comparison; negate to get Treatment − Control per GDSR
+      dplyr::mutate(
+        stat = dplyr::case_when(
+          .data$stat_name %in% c("estimate", "conf.low", "conf.high", "statistic") ~
+            lapply(.data$stat, \(x) if (is.numeric(x)) -x else x),
+          .default = .data$stat
+        ),
+        stat_name = dplyr::case_when(
+          .data$stat_name == "conf.low"  ~ "conf.high",
+          .data$stat_name == "conf.high" ~ "conf.low",
+          .default = .data$stat_name
+        )
+      )
   }
 
   # difference to be calculated for each time
@@ -132,7 +145,7 @@ add_difference_row.tbl_survfit_times <- function(x,
           # add default labels
           label = dplyr::case_when(
             .data$label == "Survival Difference" ~ "Difference in Event Free Rates",
-            .data$label == "(CI Lower Bound, CI Upper Bound)" ~ glue("{style_roche_number(conf.level, scale = 100)}% CI"),
+            grepl("CI Lower Bound|CI Upper Bound", .data$label) ~ glue("{style_roche_number(conf.level, scale = 100)}% CI"),
             .data$label == "p-value" ~ "p-value (Z-test)",
             .default = .data$label
           )
