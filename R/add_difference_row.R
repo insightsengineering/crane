@@ -107,7 +107,7 @@ add_difference_row.tbl_survfit_times <- function(x,
           .default = .data$stat
         ),
         stat_name = dplyr::case_when(
-          .data$stat_name == "conf.low"  ~ "conf.high",
+          .data$stat_name == "conf.low" ~ "conf.high",
           .data$stat_name == "conf.high" ~ "conf.low",
           .default = .data$stat_name
         )
