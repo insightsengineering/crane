@@ -18,6 +18,8 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 ## Other Updates
 
+* `add_difference_row()` on a `tbl_survfit_times()` table now reports each group minus the reference group (e.g. treatment minus control), as `{tern}` does, instead of the reference minus each group. The difference, its confidence limits and the z statistic change sign. (#174)
+
 * `tbl_roche_subgroups()` with `time_to_event` shows the Kaplan-Meier median per arm now, as SAS `PROC LIFETEST` does, instead of the arithmetic median of the times. A median that cannot be estimated shows "NE". (#350)
 
 * `tbl_survfit_quantiles()` shows "NE" now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS `PROC LIFETEST` does, instead of the midpoint up to that time. (#351)

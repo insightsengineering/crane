@@ -9,7 +9,8 @@
 #' ```
 #' where `y`, `by` and `data` are the inputs of the same names to the `tbl_survfit_times()` object `x`.
 #'
-#' Pairwise differences are calculated relative to the specified `by` variable's specified reference level.
+#' Pairwise differences are calculated relative to the specified `by` variable's specified reference level,
+#' as each level minus the reference level (e.g. treatment minus control).
 #'
 #' @inheritParams gtsummary::add_difference.tbl_summary
 #' @param reference (`string`)\cr
@@ -99,7 +100,8 @@ add_difference_row.tbl_survfit_times <- function(x,
       conf.level = conf.level
     ) |>
       dplyr::filter(!.data$stat_name %in% c("method", "reference_level")) |>
-      # cardx computes reference − comparison; negate to get Treatment − Control per GDSR
+      # cardx computes reference - comparison; negate for comparison - reference
+      # (treatment - control), so the confidence limits swap with their labels
       dplyr::mutate(
         stat = dplyr::case_when(
           .data$stat_name %in% c("estimate", "conf.low", "conf.high", "statistic") ~
@@ -110,6 +112,11 @@ add_difference_row.tbl_survfit_times <- function(x,
           .data$stat_name == "conf.low" ~ "conf.high",
           .data$stat_name == "conf.high" ~ "conf.low",
           .default = .data$stat_name
+        ),
+        stat_label = dplyr::case_when(
+          .data$stat_name == "conf.low" ~ "CI Lower Bound",
+          .data$stat_name == "conf.high" ~ "CI Upper Bound",
+          .default = .data$stat_label
         )
       )
   }
@@ -145,7 +152,7 @@ add_difference_row.tbl_survfit_times <- function(x,
           # add default labels
           label = dplyr::case_when(
             .data$label == "Survival Difference" ~ "Difference in Event Free Rates",
-            grepl("CI Lower Bound|CI Upper Bound", .data$label) ~ glue("{style_roche_number(conf.level, scale = 100)}% CI"),
+            .data$label == "(CI Lower Bound, CI Upper Bound)" ~ glue("{style_roche_number(conf.level, scale = 100)}% CI"),
             .data$label == "p-value" ~ "p-value (Z-test)",
             .default = .data$label
           )
