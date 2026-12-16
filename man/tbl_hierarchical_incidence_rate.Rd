@@ -170,6 +170,7 @@ tbl_hierarchical_incidence_rate(
   )
 )
 
+\donttest{
 # Custom overall row label
 tbl_hierarchical_incidence_rate(
   data = adae,
@@ -217,5 +218,6 @@ tbl_hierarchical_incidence_rate(
   event_date = AESTDTC,
   spanning_label = "{level} (N = {n})"
 )
+}
 
 }

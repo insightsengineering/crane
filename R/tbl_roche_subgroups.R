@@ -20,7 +20,7 @@
 #'
 #' @returns a 'gtsummary' table
 #'
-#' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true")
+#' @examples
 #' set.seed(1)
 #'
 #' # prepare sample data
@@ -31,8 +31,9 @@
 #'   grade = sample(c("I", "II"), 100, replace = TRUE),
 #'   strata = sample(c("1", "2"), 100, replace = TRUE)
 #' ) |>
-#'   mutate(arm = relevel(factor(arm), ref = "Arm A")) # Set Reference
+#'   dplyr::mutate(arm = relevel(factor(arm), ref = "Arm A")) # Set Reference
 #'
+#' @examplesIf identical(Sys.getenv("NOT_CRAN"), "true")
 #' # logistic regression -------------------------------------------------------
 #' df_adtte |>
 #'   tbl_roche_subgroups(

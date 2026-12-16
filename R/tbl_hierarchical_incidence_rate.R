@@ -105,6 +105,7 @@
 #'   )
 #' )
 #'
+#' \donttest{
 #' # Custom overall row label
 #' tbl_hierarchical_incidence_rate(
 #'   data = adae,
@@ -152,6 +153,7 @@
 #'   event_date = AESTDTC,
 #'   spanning_label = "{level} (N = {n})"
 #' )
+#' }
 #'
 #' @export
 tbl_hierarchical_incidence_rate <- function(data,
