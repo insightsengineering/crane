@@ -149,3 +149,23 @@ test_that("add_overall.tbl_survfit_quantiles() works", {
       as.data.frame()
   )
 })
+
+test_that("tbl_survfit_quantiles() shows NE for quantiles SAS PROC LIFETEST cannot estimate", {
+  # Arm A: the curve stays at 0.5 after the event at 87 until the last (censored) time,
+  # so the median cannot be estimated (survival's quantile() gives 102.5); the same for
+  # the 75th percentile of all participants (0.25 from 87 on). The others are midpoints.
+  df <- data.frame(
+    time = c(10, 87, 100, 118, 5, 6, 7, 8),
+    status = c(1, 1, 0, 0, 1, 1, 1, 1),
+    arm = rep(c("A", "B"), each = 4)
+  )
+  tbl <- tbl_survfit_quantiles(df, y = "survival::Surv(time, status)", by = "arm")
+  quartiles <- dplyr::filter(tbl$table_body, label %in% c("Median", "25% and 75%-ile"))
+  expect_equal(quartiles$stat_1, c("NE", "48.5, NE"))
+  expect_equal(quartiles$stat_2, c("6.5", "5.5, 7.5"))
+  expect_snapshot(as.data.frame(tbl))
+
+  tbl_all <- tbl_survfit_quantiles(df, y = "survival::Surv(time, status)")
+  quartiles <- dplyr::filter(tbl_all$table_body, label %in% c("Median", "25% and 75%-ile"))
+  expect_equal(quartiles$stat_0, c("9.0", "6.5, NE"))
+})

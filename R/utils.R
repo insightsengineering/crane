@@ -56,6 +56,27 @@ case_switch <- function(..., .default = NULL) {
   }
 }
 
+#' Can SAS Estimate a Kaplan-Meier Quantile?
+#'
+#' SAS `PROC LIFETEST` takes the quantile `p` as the first time the curve drops
+#' below `1 - p`, or the midpoint of the step where it is exactly `1 - p`. When the
+#' curve never drops below `1 - p` the quantile cannot be estimated, where
+#' `quantile.survfit()` returns the midpoint of the last step, up to the last
+#' censored time.
+#'
+#' @param min_surv (`numeric`)\cr
+#'   Lowest point of the Kaplan-Meier curve.
+#' @param probs (`numeric`)\cr
+#'   Quantile probabilities.
+#'
+#' @returns a logical vector, `TRUE` for the quantiles that can be estimated.
+#' @keywords internal
+#' @noRd
+.is_km_quantile_estimable <- function(min_surv, probs) {
+  # same tolerance as quantile.survfit() for a step exactly at 1 - p
+  min_surv < 1 - probs - sqrt(.Machine$double.eps)
+}
+
 #' Check if formula contains namespace
 #' @keywords internal
 #' @noRd

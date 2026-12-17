@@ -1,18 +1,18 @@
 Package: crane
 Title: Supplements the 'gtsummary' Package for Pharmaceutical Reporting
-Version: 0.3.3.9019
+Version: 0.4.0.9018
 Authors@R: c(
     person("Daniel D.", "Sjoberg", , "danield.sjoberg@gmail.com", role = "aut",
            comment = c(ORCID = "0000-0003-0862-2018", note = "Original creator of the package")),
     person("Emily", "de la Rua", , "emilydelarua@gmail.com", role = "aut",
            comment = c(ORCID = "0009-0000-8738-5561")),
-    person("Davide", "Garolini", , "davide.garolini@roche.com", role = "aut",
+    person("Davide", "Garolini", , "davide.garolini@roche.com", role = "cre",
            comment = c(ORCID = "0000-0002-1445-1369")),
     person("Chi", "Zhang", , "chi.zhang.cz7@roche.com", role = "aut",
            comment = c(ORCID = "0000-0003-0501-5909")),
     person("Abinaya", "Yogasekaram", , "ayogasek@gmail.com", role = "ctb",
            comment = c(ORCID = "0009-0005-2083-1105")),
-    person("Joe", "Zhu", , "joe.zhu@roche.com", role = "cre",
+    person("Joe", "Zhu", , "joe.zhu@roche.com", role = "aut",
            comment = c(ORCID = "0000-0001-7566-2787")),
     person("Jan", "Szczypiński", , "jan.szczypinski@external.roche.com", role = "aut",
            comment = c(ORCID = "0000-0002-5682-5840")),
@@ -30,11 +30,11 @@ URL: https://github.com/insightsengineering/crane,
     https://insightsengineering.github.io/crane/
 BugReports: https://github.com/insightsengineering/crane/issues
 Depends: 
-    gtsummary (>= 2.5.1),
+    gtsummary (>= 2.6.1),
     R (>= 4.2)
 Imports:
     broom (>= 1.0.8),
-    cards (>= 0.8.1.9001),
+    cards (>= 0.9.0),
     cardx (>= 0.3.3),
     cli (>= 3.6.4),
     cowplot (>= 1.2.0),
@@ -60,16 +60,15 @@ Suggests:
     officer,
     parameters,
     pharmaverseadam,
+    systemfonts,
     testthat (>= 3.0.0),
     tidyselect,
     withr (>= 3.0.1),
     xml2,
     yaml
-Remotes: 
-    pharmaverse/cards
 Config/Needs/check: hms
 Config/Needs/website: rmarkdown, yaml
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2
 Config/testthat/edition: 3
 Config/testthat/parallel: true
 Encoding: UTF-8

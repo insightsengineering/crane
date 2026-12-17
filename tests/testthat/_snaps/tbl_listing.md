@@ -116,3 +116,14 @@
       3 Drug A    NA  2.07  T3   
       4 <NA>      78  0.175 T3   
 
+# remove_duplicate_keys() cascades across key hierarchy
+
+    Code
+      out$table_body
+    Output
+        subject visit result
+      1      S1    BL      1
+      2    <NA>    W1      2
+      3      S2    BL      3
+      4    <NA>    W1      4
+
