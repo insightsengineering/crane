@@ -40,7 +40,7 @@ g_lineplot_table <- function(...) {
   lifecycle::deprecate_soft(
     "0.3.2",
     "crane::g_lineplot_table()",
-    "crane::annotate_gg()"
+    "crane::annotate_lineplot_df()"
   )
 }
 
@@ -50,6 +50,6 @@ preprocess_lineplot_data <- function(...) {
   lifecycle::deprecate_soft(
     "0.3.2",
     "crane::preprocess_lineplot_data()",
-    "crane::annotate_gg()"
+    "crane::annotate_lineplot_df()"
   )
 }
