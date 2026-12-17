@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9018</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0.9019</span>
       </span>
     </div>
 
@@ -61,9 +61,20 @@
     </div>
 
     <div class="section level2">
-<h2 class="page-header" data-toc-text="0.4.0.9018" id="crane-0409018">crane 0.4.0.9018<a class="anchor" aria-label="anchor" href="#crane-0409018"></a></h2>
+<h2 class="page-header" data-toc-text="0.4.0.9019" id="crane-0409019">crane 0.4.0.9019<a class="anchor" aria-label="anchor" href="#crane-0409019"></a></h2>
 <div class="section level3">
-<h3 id="forest-plots-0-4-0-9018">Forest plots<a class="anchor" aria-label="anchor" href="#forest-plots-0-4-0-9018"></a></h3>
+<h3 id="line-plots-0-4-0-9019">Line plots<a class="anchor" aria-label="anchor" href="#line-plots-0-4-0-9019"></a></h3>
+<p><code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code> gains new statistics and arguments, and checks its inputs. (<a href="https://github.com/insightsengineering/crane/issues/307" class="external-link">#307</a>)</p>
+<ul><li>New <code>"mean_se"</code> statistic: the mean -/+ 1 SE interval, matching <code>gg_lineplot(variability = "se")</code>.</li>
+<li>New <code>labels</code> argument to rename statistic rows, e.g. <code>labels = c(sd = "Std. Dev.")</code>. Labels must be unique, non-missing strings.</li>
+<li>Quotes in row labels or group names no longer cause a <code><a href="https://rdrr.io/r/base/parse.html" class="external-link">parse()</a></code> error.</li>
+<li>New <code>blank_timepoints</code> argument to blank the statistics, but not <code>n</code>, at given timepoints.</li>
+<li>Unknown <code>summary_stats</code> values are an error that lists the valid ones; repeated values are dropped.</li>
+<li>Plots not created by <code><a href="../reference/gg_lineplot.html">gg_lineplot()</a></code> are an error instead of a warning.</li>
+<li>The deprecation messages of <code><a href="../reference/deprecated.html">g_lineplot_table()</a></code> and <code><a href="../reference/deprecated.html">preprocess_lineplot_data()</a></code> now point to <code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="forest-plots-0-4-0-9019">Forest plots<a class="anchor" aria-label="anchor" href="#forest-plots-0-4-0-9019"></a></h3>
 <p><code><a href="../reference/add_forest.html">add_forest()</a></code> has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> redraws the plot after the table is decorated or its column widths change. (<a href="https://github.com/insightsengineering/crane/issues/270" class="external-link">#270</a>)</p>
 <p>Set <code>pagesize</code> to the page size the table is decorated for, and call <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> after decorating it.</p>
 <ul><li>New <code>pagesize</code>, <code>total_width</code> and <code>row_height</code> arguments fit the table to its page with exact row heights, so each CI lines up with its row.</li>
@@ -77,7 +88,7 @@
 <li>The <code>table_engine</code> argument of <code><a href="../reference/add_forest.html">add_forest()</a></code> is deprecated, as crane renders tables with flextable only; <code>table_engine = "gt"</code> errors. (<a href="https://github.com/insightsengineering/crane/issues/271" class="external-link">#271</a>)</li>
 </ul></div>
 <div class="section level3">
-<h3 id="other-updates-0-4-0-9018">Other Updates<a class="anchor" aria-label="anchor" href="#other-updates-0-4-0-9018"></a></h3>
+<h3 id="other-updates-0-4-0-9019">Other Updates<a class="anchor" aria-label="anchor" href="#other-updates-0-4-0-9019"></a></h3>
 <ul><li><p><code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_difference_row.html" class="external-link">add_difference_row()</a></code> on a <code><a href="../reference/tbl_survfit_times.html">tbl_survfit_times()</a></code> table now reports each group minus the reference group (e.g. treatment minus control), as <a href="https://pharmaverse.github.io/tern/" class="external-link">tern</a> does, instead of the reference minus each group. The difference, its confidence limits and the z statistic change sign. (<a href="https://github.com/insightsengineering/crane/issues/174" class="external-link">#174</a>)</p></li>
 <li><p><code><a href="../reference/tbl_roche_subgroups.html">tbl_roche_subgroups()</a></code> with <code>time_to_event</code> shows the Kaplan-Meier median per arm now, as SAS <code>PROC LIFETEST</code> does, instead of the arithmetic median of the times. A median that cannot be estimated shows “NE”. (<a href="https://github.com/insightsengineering/crane/issues/350" class="external-link">#350</a>)</p></li>
 <li><p><code><a href="../reference/tbl_survfit_quantiles.html">tbl_survfit_quantiles()</a></code> shows “NE” now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS <code>PROC LIFETEST</code> does, instead of the midpoint up to that time. (<a href="https://github.com/insightsengineering/crane/issues/351" class="external-link">#351</a>)</p></li>
