@@ -96,6 +96,11 @@ test_that("annotate_lineplot_df errors on invalid summary stats", {
   )
 })
 
+test_that("annotate_lineplot_df allows quotes in labels and group names", {
+  data_quoted <- dplyr::mutate(mock_adlb, ARM = paste0('"', ARM, '"'))
+  expect_no_error(annotate_lineplot_df(p_valid, data_quoted, labels = c(mean = 'LS "adj" mean')))
+})
+
 test_that("annotate_lineplot_df drops repeated summary stats", {
   local_mocked_bindings(df2gg_aligned = function(df, ...) df)
   expect_identical(
@@ -242,14 +247,14 @@ test_that("annotate_lineplot_df mean_se reports the mean +/- 1 SE interval", {
   expect_s3_class(res_df, "data.frame")
 
   # The mean_se row carries the default label
-  expect_true(any(grepl("Mean -/\\+ 1xSE", trimws(res_df$Group))))
+  expect_true(any(grepl("Mean -/\\+ SE", trimws(res_df$Group))))
 
   # Verify Visit '0' interval equals mean +/- se for the first treatment group
   x <- mock_adlb$AVAL[mock_adlb$AVISIT == 0 & mock_adlb$ARM == "Trt A"]
   se <- stats::sd(x) / sqrt(length(x))
   expected <- c(mean(x) - se, mean(x) + se)
 
-  val_se <- res_df[grepl("1xSE$", trimws(res_df$Group)), "0"][1]
+  val_se <- res_df[grepl("Mean -/\\+ SE$", trimws(res_df$Group)), "0"][1]
   # gtsummary separates the bounds with a non-breaking space; extract the numbers
   nums <- regmatches(val_se, gregexpr("-?[0-9.]+", val_se))[[1]]
   got <- as.numeric(nums)
@@ -300,12 +305,14 @@ test_that("annotate_lineplot_df renames statistics via labels", {
 test_that("annotate_lineplot_df rejects invalid labels", {
   expect_error(
     annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, labels = "LS mean"),
-    regexp = "must be a named vector"
+    regexp = "must be a named character vector"
   )
+  expect_error(annotate_lineplot_df(p_valid, mock_adlb, labels = c(mean = NA)), "named character vector")
   expect_error(
     annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, labels = c(foo = "Bar")),
     regexp = "Unknown statistic"
   )
+  expect_error(annotate_lineplot_df(p_valid, mock_adlb, labels = c(n = "Mean")), "must be unique")
 })
 
 test_that("annotate_lineplot_df blanks continuous stats at blank_timepoints", {
