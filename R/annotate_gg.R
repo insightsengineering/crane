@@ -20,17 +20,17 @@
 #'   an error and repeated values are dropped. Defaults to
 #'   `c("n", "mean", "sd")`. `"se"` reports the standard error on its own, while
 #'   `"mean_se"` reports the mean +/- 1 standard error interval (matching the
-#'   error bars drawn by `gg_lineplot(variability = "se")`, labelled
+#'   error bars drawn by `gg_lineplot(variability = "se")`, labeled
 #'   `"Mean -/+ SE"`). `"ci"` reports the confidence interval of the mean at
 #'   `conf_level`.
 #' @param conf_level (`numeric`)\cr
 #'   Confidence level for the `"ci"` statistic. Defaults to `0.95`.
 #' @param labels (`character` or `NULL`)\cr
-#'   Optional named vector overriding the default row labels, keyed by statistic
+#'   Optional named character vector overriding the default row labels, keyed by statistic
 #'   name (`"n"`, `"mean"`, `"sd"`, `"se"`, `"mean_se"`, `"ci"`, `"median"`,
 #'   `"iqr"`). For example, `labels = c(sd = "Std. Dev.")`, or
-#'   `labels = c(mean_se = "Mean +/- SE")` to relabel the SE interval. Defaults
-#'   to `NULL` (built-in labels).
+#'   `labels = c(mean_se = "Mean +/- SE")` to relabel the SE interval. The row
+#'   labels shown must be unique. Defaults to `NULL` (built-in labels).
 #' @param blank_timepoints (`character` or `NULL`)\cr
 #'   Optional vector of timepoint (x-axis level) labels at which the continuous
 #'   statistics are blanked, while the count (`"n"`) is kept. Useful for the
@@ -78,7 +78,7 @@
 #'   digits = c(0, 2, 2)
 #' )
 #'
-#' # 5. Report the mean +/- 1 SE interval, relabelled via `labels`
+#' # 5. Report the mean +/- 1 SE interval, relabeled via `labels`
 #' annotate_lineplot_df(
 #'   gg_plt = p_base,
 #'   data = mock_adlb,
@@ -180,8 +180,10 @@ annotate_lineplot_df <- function(gg_plt,
   # Override any default row labels with user-supplied ones, e.g.
   # `labels = c(sd = "Std. Dev.")`.
   if (!is.null(labels)) {
-    if (is.null(names(labels)) || any(names(labels) == "")) {
-      cli::cli_abort("{.arg labels} must be a named vector, e.g. {.code c(mean = \"LS mean\")}.")
+    if (!is.character(labels) || anyNA(labels) || is.null(names(labels)) || any(names(labels) == "")) {
+      cli::cli_abort(
+        "{.arg labels} must be a named character vector without missing values, e.g. {.code c(sd = \"Std. Dev.\")}."
+      )
     }
     unknown <- setdiff(names(labels), names(stat_labels))
     if (length(unknown) > 0) {
@@ -207,6 +209,16 @@ annotate_lineplot_df <- function(gg_plt,
 
   gts_stat <- stat_syntax[summary_stats]
   gts_stat_labels <- stat_labels[summary_stats]
+
+  # Rows are told apart by their label, so each shown label must be unique
+  # (e.g. `labels = c(n = "Mean")` would clash with the "Mean" row).
+  dup_labels <- unique(trimws(gts_stat_labels)[duplicated(trimws(gts_stat_labels))])
+  if (length(dup_labels) > 0) {
+    cli::cli_abort(c(
+      "Row labels must be unique: {.val {dup_labels}} {?is/are} used for more than one statistic.",
+      "i" = "Give each statistic its own label with {.arg labels}."
+    ))
+  }
 
   # Format digits argument for gtsummary
   gts_digits <- if (!is.null(digits) && is.numeric(digits)) {
@@ -270,11 +282,13 @@ annotate_lineplot_df <- function(gg_plt,
     }
   }
 
-  # Apply Plotmath styling (bold for headers, indent for stats)
+  # Apply Plotmath styling (bold for headers, indent for stats). The text is
+  # escaped, so quotes in a label or group name don't break `parse()`.
+  quoted_labels <- encodeString(trimws(raw_labels), quote = '"')
   y_labels <- parse(text = ifelse(
     is_stat,
-    paste0('~~~~"', trimws(raw_labels), '"'),
-    paste0('bold("', trimws(raw_labels), '")')
+    paste0("~~~~", quoted_labels),
+    paste0("bold(", quoted_labels, ")")
   ))
 
   # Finally, pass to the alignment engine
