@@ -1,5 +1,17 @@
 # crane 0.4.0.9018
 
+## Line plots
+
+`annotate_lineplot_df()` gains new statistics and arguments, and checks its inputs. (#307)
+
+* New `"mean_se"` statistic: the mean -/+ 1 SE interval, matching `gg_lineplot(variability = "se")`.
+* New `labels` argument to rename statistic rows, e.g. `labels = c(sd = "Std. Dev.")`. Labels must be unique, non-missing strings.
+* Quotes in row labels or group names no longer cause a `parse()` error.
+* New `blank_timepoints` argument to blank the statistics, but not `n`, at given timepoints.
+* Unknown `summary_stats` values are an error that lists the valid ones; repeated values are dropped.
+* Plots not created by `gg_lineplot()` are an error instead of a warning.
+* The deprecation messages of `g_lineplot_table()` and `preprocess_lineplot_data()` now point to `annotate_lineplot_df()`.
+
 ## Forest plots
 
 `add_forest()` has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and `adjust_forest_widths()` redraws the plot after the table is decorated or its column widths change. (#270)
