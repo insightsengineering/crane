@@ -1,5 +1,15 @@
 # crane 0.5.0
 
+## New Functions and Functionality
+
+* Added `gg_pkc_boxplot()` to plot Pharmacokinetic concentrations as box plots, with a selectable whisker method (`"percentile"`, `"tukey"`, or `"minmax"`), outlier detection, and an optional mean marker. (#322)
+
+* Added `simplify_ard()` to flatten the ARD of a table, including stratified, stacked and split tables, into one ARD with the strata as group columns, ready for `cards::compare_ard()`. (#325)
+
+* Added `tbl_ada_summary()` to summarize ADA/NAb data in a baseline prevalence and a post-baseline incidence section, with optional pooled columns and a Total column. (#332)
+
+* Added `tbl_ancova()` for building ANCOVA tables with adjusted means and treatment-vs-control contrasts using `emmeans`. (#6)
+
 ## Forest plots
 
 `add_forest()` has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and `adjust_forest_widths()` redraws the plot after the table is decorated or its column widths change. (#270)
@@ -36,19 +46,17 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 * `add_grade_column()` now keeps the overall column label set by `add_overall()`, instead of resetting it to `"Overall"`. (#333)
 
-* Added `simplify_ard()` to flatten the ARD of a table, including stratified, stacked and split tables, into one ARD with the strata as group columns, ready for `cards::compare_ard()`. (#325)
-
-* Added `tbl_ancova()` for building ANCOVA tables with adjusted means and treatment-vs-control contrasts using `emmeans`. (#6)
-
-# crane 0.4.0
-
-* Added `gg_pkc_boxplot()` to plot Pharmacokinetic concentrations as box plots, with a selectable whisker method (`"percentile"`, `"tukey"`, or `"minmax"`), outlier detection, and an optional mean marker. (#322)
-
 * `gg_pkc_lineplot()` now adds a single x scale instead of two, so it no longer reports "Scale for x is already present" on every call with a numeric `time_var`. The `expand` setting that the discarded scale carried is now applied. (#322)
 
 * `gg_pkc_lineplot()` gains an `x_breaks` argument to set the breaks of a numeric x-axis, for time ranges too wide to label every timepoint. The default `NULL` keeps a break on every observed timepoint. (#322)
 
 * `gg_pkc_lineplot()` and `gg_lineplot()` gain an `errorbar_width` argument to set the width of the error bar caps, previously fixed at `0.45`. (#322)
+
+* `pk_imputation_rules()` now applies the BLQ rules before it shows a missing statistic as `"NE"`, so a statistic suppressed by the 1/3 rule shows `"ND"`. (#330)
+
+* `remove_duplicate_keys()` now treats `keys` as a hierarchy: a key value is shown whenever it or any key before it changes, instead of blanking each key column on its own. (#353)
+
+# crane 0.4.0
 
 * `modify_split_caption()` now errors when given a table that was never split, instead of silently returning it unchanged. A plain table has no split level to build a subtitle from; the message points at `split_by_rows = list(variable_level = ...)`. Pages of a row-number split are still skipped silently, as before. (#318)
 
