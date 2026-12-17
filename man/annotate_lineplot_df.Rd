@@ -32,7 +32,8 @@ automatically extracts these from the \code{gg_plt} mapping.}
 
 \item{summary_stats}{(\code{character})\cr
 Vector of statistics to include. One or more of \code{"n"}, \code{"mean"}, \code{"sd"},
-\code{"se"}, \code{"mean_se"}, \code{"ci"}, \code{"median"}, and \code{"iqr"}. Defaults to
+\code{"se"}, \code{"mean_se"}, \code{"ci"}, \code{"median"}, and \code{"iqr"}; any other value is
+an error and repeated values are dropped. Defaults to
 \code{c("n", "mean", "sd")}. \code{"se"} reports the standard error on its own, while
 \code{"mean_se"} reports the mean +/- 1 standard error interval (matching the
 error bars drawn by \code{gg_lineplot(variability = "se")}, labelled

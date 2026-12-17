@@ -86,13 +86,22 @@ test_that("annotate_lineplot_df builds correctly with custom summary statistics"
 })
 
 test_that("annotate_lineplot_df errors on invalid summary stats", {
+  # an unknown value errors even when valid ones are present
   expect_error(
-    annotate_lineplot_df(
-      gg_plt = p_valid,
-      data = mock_adlb,
-      summary_stats = "made_up_stat" # Must be completely invalid to trigger match.arg error
-    ),
-    regexp = "should be one of"
+    annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, summary_stats = c("n", "unknown")),
+    regexp = "Unknown statistic in `summary_stats`: \"unknown\""
+  )
+  expect_error(
+    annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, summary_stats = character(0)),
+    regexp = "at least one statistic"
+  )
+})
+
+test_that("annotate_lineplot_df drops repeated summary stats", {
+  local_mocked_bindings(df2gg_aligned = function(df, ...) df)
+  expect_identical(
+    expect_no_warning(annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, summary_stats = c("n", "ci", "ci"))),
+    annotate_lineplot_df(gg_plt = p_valid, data = mock_adlb, summary_stats = c("n", "ci"))
   )
 })
 

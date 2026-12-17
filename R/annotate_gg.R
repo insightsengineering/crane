@@ -14,7 +14,8 @@
 #'   automatically extracts these from the `gg_plt` mapping.
 #' @param summary_stats (`character`)\cr
 #'   Vector of statistics to include. One or more of `"n"`, `"mean"`, `"sd"`,
-#'   `"se"`, `"mean_se"`, `"ci"`, `"median"`, and `"iqr"`. Defaults to
+#'   `"se"`, `"mean_se"`, `"ci"`, `"median"`, and `"iqr"`; any other value is
+#'   an error and repeated values are dropped. Defaults to
 #'   `c("n", "mean", "sd")`. `"se"` reports the standard error on its own, while
 #'   `"mean_se"` reports the mean +/- 1 standard error interval (matching the
 #'   error bars drawn by `gg_lineplot(variability = "se")`, labelled
@@ -186,11 +187,17 @@ annotate_lineplot_df <- function(gg_plt,
     stat_labels[names(labels)] <- labels
   }
 
-  summary_stats <- match.arg(
-    summary_stats,
-    choices = names(stat_syntax),
-    several.ok = TRUE
-  )
+  # Error on any unknown statistic (listing the valid ones), and drop repeats,
+  # which would otherwise duplicate rows and produce list-columns.
+  if (length(summary_stats) == 0) cli::cli_abort("{.arg summary_stats} must include at least one statistic.")
+  unknown <- setdiff(summary_stats, names(stat_syntax))
+  if (length(unknown) > 0) {
+    cli::cli_abort(c(
+      "Unknown statistic{?s} in {.arg summary_stats}: {.val {unknown}}.",
+      "i" = "Valid names are {.val {names(stat_syntax)}}."
+    ))
+  }
+  summary_stats <- unique(summary_stats)
 
   gts_stat <- stat_syntax[summary_stats]
   gts_stat_labels <- stat_labels[summary_stats]
