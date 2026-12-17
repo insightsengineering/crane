@@ -1,5 +1,16 @@
 # crane 0.4.0.9018
 
+## Line plots
+
+`annotate_lineplot_df()` gains new statistics and arguments, and checks its inputs. (#307)
+
+* New `"mean_se"` statistic: the mean -/+ 1 SE interval, matching `gg_lineplot(variability = "se")`.
+* New `labels` argument to rename statistic rows, e.g. `labels = c(sd = "Std. Dev.")`.
+* New `blank_timepoints` argument to blank the statistics, but not `n`, at given timepoints.
+* Unknown `summary_stats` values are an error that lists the valid ones; repeated values are dropped.
+* Plots not created by `gg_lineplot()` are an error instead of a warning.
+* The deprecation messages of `g_lineplot_table()` and `preprocess_lineplot_data()` now point to `annotate_lineplot_df()`.
+
 ## Forest plots
 
 `add_forest()` has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and `adjust_forest_widths()` redraws the plot after the table is decorated or its column widths change. (#270)
@@ -65,10 +76,6 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 * `remove_duplicate_keys()` now keeps the `tbl_split` class and attributes when applied to a split table, instead of returning a plain list. (#301)
 
 * `annotate_lineplot_df()` gains `"se"` and `"ci"` as `summary_stats` options, reporting the standard error and the confidence interval of the mean (at a new `conf_level` argument) in the summary table below the plot. (#307)
-
-* `annotate_lineplot_df()` gains a `"mean_se"` `summary_stats` option reporting the mean +/- 1 standard error interval (labelled `"Mean -/+ 1xSE"`), matching the error bars drawn by `gg_lineplot(variability = "se")`. (#307)
-
-* `annotate_lineplot_df()` gains a `labels` argument to rename statistic rows (e.g. `labels = c(mean = "LS mean")` for an MMRM plot) and a `blank_timepoints` argument to blank the continuous statistics at fixed timepoints while keeping `n` (e.g. a constant change-from-baseline visit where the mean/SD/CI are `0` by construction). (#307)
 
 * `gg_lineplot()` gains a `show_n` argument to append group sizes to the legend (e.g. `"Placebo (N=42)"`) and a `jitter` argument to horizontally separate overlapping groups while keeping points, lines, and error bars aligned. (#307)
 
