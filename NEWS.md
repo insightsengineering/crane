@@ -5,7 +5,8 @@
 `annotate_lineplot_df()` gains new statistics and arguments, and checks its inputs. (#307)
 
 * New `"mean_se"` statistic: the mean -/+ 1 SE interval, matching `gg_lineplot(variability = "se")`.
-* New `labels` argument to rename statistic rows, e.g. `labels = c(sd = "Std. Dev.")`.
+* New `labels` argument to rename statistic rows, e.g. `labels = c(sd = "Std. Dev.")`. Labels must be unique, non-missing strings.
+* Quotes in row labels or group names no longer cause a `parse()` error.
 * New `blank_timepoints` argument to blank the statistics, but not `n`, at given timepoints.
 * Unknown `summary_stats` values are an error that lists the valid ones; repeated values are dropped.
 * Plots not created by `gg_lineplot()` are an error instead of a warning.
