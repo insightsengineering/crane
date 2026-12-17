@@ -123,7 +123,8 @@ for all \code{tbl_survfit_times(times)} variable values, using \code{survfit} fo
 
 where \code{y}, \code{by} and \code{data} are the inputs of the same names to the \code{tbl_survfit_times()} object \code{x}.
 
-Pairwise differences are calculated relative to the specified \code{by} variable's specified reference level.
+Pairwise differences are calculated relative to the specified \code{by} variable's specified reference level,
+as each level minus the reference level (e.g. treatment minus control).
 
 }}
 \examples{
