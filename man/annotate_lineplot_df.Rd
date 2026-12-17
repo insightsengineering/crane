@@ -36,7 +36,7 @@ Vector of statistics to include. One or more of \code{"n"}, \code{"mean"}, \code
 \code{c("n", "mean", "sd")}. \code{"se"} reports the standard error on its own, while
 \code{"mean_se"} reports the mean +/- 1 standard error interval (matching the
 error bars drawn by \code{gg_lineplot(variability = "se")}, labelled
-\code{"Mean -/+ 1xSE"}). \code{"ci"} reports the confidence interval of the mean at
+\code{"Mean -/+ SE"}). \code{"ci"} reports the confidence interval of the mean at
 \code{conf_level}.}
 
 \item{conf_level}{(\code{numeric})\cr
