@@ -18,7 +18,7 @@
 #'   `c("n", "mean", "sd")`. `"se"` reports the standard error on its own, while
 #'   `"mean_se"` reports the mean +/- 1 standard error interval (matching the
 #'   error bars drawn by `gg_lineplot(variability = "se")`, labelled
-#'   `"Mean -/+ 1xSE"`). `"ci"` reports the confidence interval of the mean at
+#'   `"Mean -/+ SE"`). `"ci"` reports the confidence interval of the mean at
 #'   `conf_level`.
 #' @param conf_level (`numeric`)\cr
 #'   Confidence level for the `"ci"` statistic. Defaults to `0.95`.
@@ -164,7 +164,7 @@ annotate_lineplot_df <- function(gg_plt,
     "mean" = "Mean",
     "sd" = "SD",
     "se" = "SE",
-    "mean_se" = "Mean -/+ 1xSE",
+    "mean_se" = "Mean -/+ SE",
     "ci" = ci_label,
     "median" = "Median",
     "iqr" = "IQR"
