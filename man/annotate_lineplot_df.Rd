@@ -106,6 +106,7 @@ annotate_lineplot_df(
   digits = c(0, 2, 2)
 )
 
+\donttest{
 # 5. Report the mean +/- 1 SE interval, relabeled via `labels`
 annotate_lineplot_df(
   gg_plt = p_base,
@@ -123,6 +124,7 @@ annotate_lineplot_df(
   labels = c(sd = "Std. Dev."),
   blank_timepoints = "0"
 )
+}
 
 }
 \seealso{
