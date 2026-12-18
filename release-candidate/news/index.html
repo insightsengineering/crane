@@ -17,7 +17,7 @@
       </button>
       <span class="navbar-brand">
         <a class="navbar-link" href="../index.html">crane</a>
-        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.4.0</span>
+        <span class="version label label-default" data-toggle="tooltip" data-placement="bottom" title="">0.5.0</span>
       </span>
     </div>
 
@@ -57,9 +57,61 @@
   <div class="col-md-9 contents">
     <div class="page-header">
       <h1 data-toc-skip>Changelog <small></small></h1>
-      <small>Source: <a href="https://github.com/insightsengineering/crane/blob/v0.4.0-rc1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
+      <small>Source: <a href="https://github.com/insightsengineering/crane/blob/v0.5.0-rc1/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="page-header" data-toc-text="0.5.0" id="crane-050">crane 0.5.0<a class="anchor" aria-label="anchor" href="#crane-050"></a></h2>
+<div class="section level3">
+<h3 id="new-functions-and-functionality-0-5-0">New Functions and Functionality<a class="anchor" aria-label="anchor" href="#new-functions-and-functionality-0-5-0"></a></h3>
+<ul><li><p>Added <code><a href="../reference/gg_pkc_boxplot.html">gg_pkc_boxplot()</a></code> to plot Pharmacokinetic concentrations as box plots, with a selectable whisker method (<code>"percentile"</code>, <code>"tukey"</code>, or <code>"minmax"</code>), outlier detection, and an optional mean marker. (<a href="https://github.com/insightsengineering/crane/issues/322" class="external-link">#322</a>)</p></li>
+<li><p>Added <code><a href="../reference/simplify_ard.html">simplify_ard()</a></code> to flatten the ARD of a table, including stratified, stacked and split tables, into one ARD with the strata as group columns, ready for <code><a href="https://pharmaverse.github.io/cards/reference/compare_ard.html" class="external-link">cards::compare_ard()</a></code>. (<a href="https://github.com/insightsengineering/crane/issues/325" class="external-link">#325</a>)</p></li>
+<li><p>Added <code><a href="../reference/tbl_ada_summary.html">tbl_ada_summary()</a></code> to summarize ADA/NAb data in a baseline prevalence and a post-baseline incidence section, with optional pooled columns and a Total column. (<a href="https://github.com/insightsengineering/crane/issues/332" class="external-link">#332</a>)</p></li>
+<li><p>Added <code><a href="../reference/tbl_ancova.html">tbl_ancova()</a></code> for building ANCOVA tables with adjusted means and treatment-vs-control contrasts using <code>emmeans</code>. (<a href="https://github.com/insightsengineering/crane/issues/6" class="external-link">#6</a>)</p></li>
+</ul></div>
+<div class="section level3">
+<h3 id="line-plots-0-5-0">Line plots<a class="anchor" aria-label="anchor" href="#line-plots-0-5-0"></a></h3>
+<p><code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code> gains new statistics and arguments, and checks its inputs. (<a href="https://github.com/insightsengineering/crane/issues/307" class="external-link">#307</a>)</p>
+<ul><li>New <code>"mean_se"</code> statistic: the mean -/+ 1 SE interval, matching <code>gg_lineplot(variability = "se")</code>.</li>
+<li>New <code>labels</code> argument to rename statistic rows, e.g. <code>labels = c(sd = "Std. Dev.")</code>. Labels must be unique, non-missing strings.</li>
+<li>Quotes in row labels or group names no longer cause a <code><a href="https://rdrr.io/r/base/parse.html" class="external-link">parse()</a></code> error.</li>
+<li>New <code>blank_timepoints</code> argument to blank the statistics, but not <code>n</code>, at given timepoints.</li>
+<li>Unknown <code>summary_stats</code> values are an error that lists the valid ones; repeated values are dropped.</li>
+<li>Plots not created by <code><a href="../reference/gg_lineplot.html">gg_lineplot()</a></code> are an error instead of a warning.</li>
+<li>The deprecation messages of <code><a href="../reference/deprecated.html">g_lineplot_table()</a></code> and <code><a href="../reference/deprecated.html">preprocess_lineplot_data()</a></code> now point to <code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="forest-plots-0-5-0">Forest plots<a class="anchor" aria-label="anchor" href="#forest-plots-0-5-0"></a></h3>
+<p><code><a href="../reference/add_forest.html">add_forest()</a></code> has been reworked so that the forest plot fits its table: each confidence interval lines up with its row, the table is fitted to its page, and <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> redraws the plot after the table is decorated or its column widths change. (<a href="https://github.com/insightsengineering/crane/issues/270" class="external-link">#270</a>)</p>
+<p>Set <code>pagesize</code> to the page size the table is decorated for, and call <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> after decorating it.</p>
+<ul><li>New <code>pagesize</code>, <code>total_width</code> and <code>row_height</code> arguments fit the table to its page with exact row heights, so each CI lines up with its row.</li>
+<li>Without <code>pagesize</code> or <code>total_width</code> the table uses autofit setting, so Word sets its column widths; <code><a href="../reference/add_forest.html">add_forest()</a></code> says so once per session.</li>
+<li>New <code><a href="../reference/adjust_forest_widths.html">adjust_forest_widths()</a></code> redraws the forest plot after the table changes, e.g. after it is decorated or its column widths change.</li>
+<li>The forest plot is drawn as one picture (one per row if the table is taller than the page).</li>
+<li>The header is drawn on the plot’s scale; <code>header_spaces</code> is deprecated.</li>
+<li>The plots fit their column in Word, LibreOffice and HTML.</li>
+<li>Warns once per session if <a href="https://docs.ropensci.org/magick/" class="external-link">magick</a> is missing (needed for PDF, PNG and SVG export).</li>
+<li>Returns a <code>c("tbl_forest", "flextable")</code> object.</li>
+<li>The <code>table_engine</code> argument of <code><a href="../reference/add_forest.html">add_forest()</a></code> is deprecated, as crane renders tables with flextable only; <code>table_engine = "gt"</code> errors. (<a href="https://github.com/insightsengineering/crane/issues/271" class="external-link">#271</a>)</li>
+</ul></div>
+<div class="section level3">
+<h3 id="other-updates-0-5-0">Other Updates<a class="anchor" aria-label="anchor" href="#other-updates-0-5-0"></a></h3>
+<ul><li><p><code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_difference_row.html" class="external-link">add_difference_row()</a></code> on a <code><a href="../reference/tbl_survfit_times.html">tbl_survfit_times()</a></code> table now reports each group minus the reference group (e.g. treatment minus control), as <a href="https://pharmaverse.github.io/tern/" class="external-link">tern</a> does, instead of the reference minus each group. The difference, its confidence limits and the z statistic change sign. (<a href="https://github.com/insightsengineering/crane/issues/174" class="external-link">#174</a>)</p></li>
+<li><p><code><a href="../reference/tbl_roche_subgroups.html">tbl_roche_subgroups()</a></code> with <code>time_to_event</code> shows the Kaplan-Meier median per arm now, as SAS <code>PROC LIFETEST</code> does, instead of the arithmetic median of the times. A median that cannot be estimated shows “NE”. (<a href="https://github.com/insightsengineering/crane/issues/350" class="external-link">#350</a>)</p></li>
+<li><p><code><a href="../reference/tbl_survfit_quantiles.html">tbl_survfit_quantiles()</a></code> shows “NE” now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS <code>PROC LIFETEST</code> does, instead of the midpoint up to that time. (<a href="https://github.com/insightsengineering/crane/issues/351" class="external-link">#351</a>)</p></li>
+<li><p><code><a href="../reference/add_proportion_difference.html">add_proportion_difference()</a></code> with <code>strata</code> now reports the Cochran-Mantel-Haenszel p-value without continuity correction, as SAS <code>PROC FREQ</code> and <a href="https://pharmaverse.github.io/tern/" class="external-link">tern</a> do. <code>test_correct</code> now controls this correction instead of <code>correct</code>. (<a href="https://github.com/insightsengineering/crane/issues/347" class="external-link">#347</a>)</p></li>
+<li><p><code><a href="../reference/annotate_lineplot_df.html">annotate_lineplot_df()</a></code> and <code><a href="../reference/annotate_pkc_df.html">annotate_pkc_df()</a></code> pass their statistic labels to <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_stat_label.html" class="external-link">add_stat_label()</a></code> unnamed now, since <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> 2.7.0 deprecated names that do not match the statistics. (<a href="https://github.com/insightsengineering/crane/issues/342" class="external-link">#342</a>)</p></li>
+<li><p><code><a href="../reference/tbl_roche_subgroups.html">tbl_roche_subgroups()</a></code> with <code>time_to_event</code> shows one <code>n</code> per arm now, instead of <code>list("5", "5")</code> with <a href="https://github.com/ddsjoberg/gtsummary" class="external-link">gtsummary</a> 2.6.0 and later. (<a href="https://github.com/insightsengineering/crane/issues/292" class="external-link">#292</a>)</p></li>
+<li><p><code><a href="../reference/gg_mmrm_lineplot.html">gg_mmrm_lineplot()</a></code> now plots the estimates with their own sign. When the mean of the post-baseline estimates was positive, it negated every estimate and error bar while keeping the axis labels, so positive changes from baseline were drawn as negative ones. Add <code><a href="https://ggplot2.tidyverse.org/reference/scale_continuous.html" class="external-link">ggplot2::scale_y_reverse()</a></code> to the returned plot to draw the y-axis from high to low values. (<a href="https://github.com/insightsengineering/crane/issues/334" class="external-link">#334</a>)</p></li>
+<li><p><code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_overall.html" class="external-link">add_overall()</a></code> on a <code><a href="../reference/tbl_hierarchical_rate_by_grade.html">tbl_hierarchical_rate_by_grade()</a></code> table now labels the overall column <code>"All Participants  \n(N = {N})"</code> by default, as the other crane <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_overall.html" class="external-link">add_overall()</a></code> methods do, instead of the gtsummary <code>"**Overall**"</code> default. (<a href="https://github.com/insightsengineering/crane/issues/333" class="external-link">#333</a>)</p></li>
+<li><p><code><a href="../reference/tbl_hierarchical_rate_by_grade.html">add_grade_column()</a></code> now keeps the overall column label set by <code><a href="https://www.danieldsjoberg.com/gtsummary/reference/add_overall.html" class="external-link">add_overall()</a></code>, instead of resetting it to <code>"Overall"</code>. (<a href="https://github.com/insightsengineering/crane/issues/333" class="external-link">#333</a>)</p></li>
+<li><p><code><a href="../reference/gg_pkc_lineplot.html">gg_pkc_lineplot()</a></code> now adds a single x scale instead of two, so it no longer reports “Scale for x is already present” on every call with a numeric <code>time_var</code>. The <code>expand</code> setting that the discarded scale carried is now applied. (<a href="https://github.com/insightsengineering/crane/issues/322" class="external-link">#322</a>)</p></li>
+<li><p><code><a href="../reference/gg_pkc_lineplot.html">gg_pkc_lineplot()</a></code> gains an <code>x_breaks</code> argument to set the breaks of a numeric x-axis, for time ranges too wide to label every timepoint. The default <code>NULL</code> keeps a break on every observed timepoint. (<a href="https://github.com/insightsengineering/crane/issues/322" class="external-link">#322</a>)</p></li>
+<li><p><code><a href="../reference/gg_pkc_lineplot.html">gg_pkc_lineplot()</a></code> and <code><a href="../reference/gg_lineplot.html">gg_lineplot()</a></code> gain an <code>errorbar_width</code> argument to set the width of the error bar caps, previously fixed at <code>0.45</code>. (<a href="https://github.com/insightsengineering/crane/issues/322" class="external-link">#322</a>)</p></li>
+<li><p><code><a href="../reference/pk_helpers.html">pk_imputation_rules()</a></code> now applies the BLQ rules before it shows a missing statistic as <code>"NE"</code>, so a statistic suppressed by the 1/3 rule shows <code>"ND"</code>. (<a href="https://github.com/insightsengineering/crane/issues/330" class="external-link">#330</a>)</p></li>
+<li><p><code><a href="../reference/tbl_listing.html">remove_duplicate_keys()</a></code> now treats <code>keys</code> as a hierarchy: a key value is shown whenever it or any key before it changes, instead of blanking each key column on its own. (<a href="https://github.com/insightsengineering/crane/issues/353" class="external-link">#353</a>)</p></li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="page-header" data-toc-text="0.4.0" id="crane-040">crane 0.4.0<a class="anchor" aria-label="anchor" href="#crane-040"></a></h2>
 <ul><li><p><code><a href="../reference/modify_split_caption.html">modify_split_caption()</a></code> now errors when given a table that was never split, instead of silently returning it unchanged. A plain table has no split level to build a subtitle from; the message points at <code>split_by_rows = list(variable_level = ...)</code>. Pages of a row-number split are still skipped silently, as before. (<a href="https://github.com/insightsengineering/crane/issues/318" class="external-link">#318</a>)</p></li>
