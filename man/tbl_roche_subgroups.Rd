@@ -39,7 +39,6 @@ a 'gtsummary' table
 Function adapted from \code{gtforester::tbl_subgroups()}.
 }
 \examples{
-\dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true")) withAutoprint(\{ # examplesIf}
 set.seed(1)
 
 # prepare sample data
@@ -50,8 +49,9 @@ df_adtte <- data.frame(
   grade = sample(c("I", "II"), 100, replace = TRUE),
   strata = sample(c("1", "2"), 100, replace = TRUE)
 ) |>
-  mutate(arm = relevel(factor(arm), ref = "Arm A")) # Set Reference
+  dplyr::mutate(arm = relevel(factor(arm), ref = "Arm A")) # Set Reference
 
+\dontshow{if (identical(Sys.getenv("NOT_CRAN"), "true")) withAutoprint(\{ # examplesIf}
 # logistic regression -------------------------------------------------------
 df_adtte |>
   tbl_roche_subgroups(

@@ -78,6 +78,7 @@
 #'   digits = c(0, 2, 2)
 #' )
 #'
+#' \donttest{
 #' # 5. Report the mean +/- 1 SE interval, relabeled via `labels`
 #' annotate_lineplot_df(
 #'   gg_plt = p_base,
@@ -95,6 +96,7 @@
 #'   labels = c(sd = "Std. Dev."),
 #'   blank_timepoints = "0"
 #' )
+#' }
 #'
 #' @export
 annotate_lineplot_df <- function(gg_plt,

@@ -139,15 +139,18 @@ test_that("gg_pkc_boxplot passes quantile_type through to stats::quantile", {
 test_that("gg_pkc_boxplot drops non-positive values before log-transforming", {
   # Drug A at ATPTN 4 includes a 0, which would otherwise poison the tukey
   # whisker calculation and warn when scale_y_log10() hits log10(0). Because
-  # gg_pkc_boxplot() filters non-positive values up front, the 0 never
-  # reaches box_stats() and no warning is raised.
-  p_log <- gg_pkc_boxplot(
-    mock_pk_box_df,
-    time_var = ATPTN,
-    analyte_var = AVAL,
-    group = TRT,
-    whisker = "tukey",
-    log_y = TRUE
+  # gg_pkc_boxplot() filters non-positive values up front (and says so), the 0
+  # never reaches box_stats() and ggplot raises no warning.
+  expect_warning(
+    p_log <- gg_pkc_boxplot(
+      mock_pk_box_df,
+      time_var = ATPTN,
+      analyte_var = AVAL,
+      group = TRT,
+      whisker = "tukey",
+      log_y = TRUE
+    ),
+    "non-positive"
   )
 
   expect_equal(p_log$scales$get_scales("y")$trans$name, "log-10")
