@@ -36,6 +36,8 @@ Set `pagesize` to the page size the table is decorated for, and call `adjust_for
 
 * `tbl_survfit_quantiles()` shows "NE" now for a quartile when the Kaplan-Meier curve stays at its level until the last censored time, as SAS `PROC LIFETEST` does, instead of the midpoint up to that time. (#351)
 
+* The documentation of `tbl_survfit_quantiles()` now explains how the confidence interval for each quantile is calculated (Brookmeyer and Crowley, 1982). (#355)
+
 * `add_proportion_difference()` with `strata` now reports the Cochran-Mantel-Haenszel p-value without continuity correction, as SAS `PROC FREQ` and `{tern}` do. `test_correct` now controls this correction instead of `correct`. (#347)
 
 * `annotate_lineplot_df()` and `annotate_pkc_df()` pass their statistic labels to `add_stat_label()` unnamed now, since `{gtsummary}` 2.7.0 deprecated names that do not match the statistics. (#342)
