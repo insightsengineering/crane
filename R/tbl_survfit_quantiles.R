@@ -7,6 +7,22 @@
 #' If you must further customize the way these results are presented,
 #' see the Details section below for the full details.
 #'
+#' @details
+#' The confidence interval for each quantile follows Brookmeyer and Crowley
+#' (1982): it is obtained by inverting the confidence band for the
+#' Kaplan-Meier curve. The lower (upper) limit is the first time the lower
+#' (upper) confidence limit for the survival probability drops below
+#' `1 - p`, using the same rule as for the quantile itself. The confidence
+#' level and the type of band come from `method.args`, which is passed to
+#' `survival::survfit()` (by default `conf.int = 0.95` and
+#' `conf.type = "plain"`, i.e. limits on the survival probability scale).
+#' If a confidence limit for the curve never drops below `1 - p`, the
+#' corresponding limit for the quantile cannot be estimated.
+#'
+#' @references
+#' Brookmeyer R, Crowley J (1982). A confidence interval for the median
+#' survival time. *Biometrics*, 38(1), 29-41.
+#'
 #' @inheritParams gtsummary::add_overall.tbl_summary
 #' @param data (`data.frame`)\cr
 #'   A data frame
