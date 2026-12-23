@@ -52,17 +52,50 @@ tbl_roche_summary <- function(data,
                               percent = c("column", "row", "cell"),
                               include = everything()) {
   set_cli_abort_call()
+  check_not_missing(data)
+  if (is.data.frame(data) && (nrow(data) == 0L || ncol(data) == 0L)) {
+    cli::cli_abort(
+      "Expecting {.arg data} argument to have at least 1 row and 1 column.",
+      call = get_cli_abort_call()
+    )
+  }
+  check_data_frame(data)
   if (is.character(percent)) percent <- arg_match(percent, error_call = get_cli_abort_call())
   nonmissing <- arg_match(nonmissing, error_call = get_cli_abort_call())
+
+  cards::process_selectors(data, by = {{ by }}, include = {{ include }})
+  check_scalar(
+    by,
+    allow_empty = TRUE,
+    message = c(
+      "The {.arg {arg_name}} argument must be length {.val {1}} or empty.",
+      i = "Use {.fun gtsummary::tbl_strata} for more than one {.arg by} variable."
+    )
+  )
+  if (is_empty(include)) {
+    cli::cli_abort(
+      "The {.arg include} argument cannot be empty.",
+      call = get_cli_abort_call()
+    )
+  }
+  if (!is_empty(by) && is_empty(setdiff(include, by))) {
+    cli::cli_abort(
+      c(
+        "The {.arg include} argument cannot contain only the {.arg by} variable ({.val {by}}).",
+        i = "Select at least one variable in {.arg include} that differs from {.arg by}."
+      ),
+      call = get_cli_abort_call()
+    )
+  }
 
   # execute `tbl_summary()` code with theme/defaults ---------------------------
   x <-
     gtsummary::with_gtsummary_theme(
-      x = tbl_roche_summary_theme(data, {{ include }}),
+      x = tbl_roche_summary_theme(data, all_of(include)),
       expr =
         gtsummary::tbl_summary(
           data = data,
-          by = {{ by }},
+          by = all_of(by),
           label = label,
           statistic = statistic,
           digits = digits,
@@ -73,7 +106,7 @@ tbl_roche_summary <- function(data,
           missing_stat = nonmissing_stat,
           sort = sort,
           percent = percent,
-          include = {{ include }}
+          include = all_of(include)
         ),
       msg_ignored_elements =
         paste(
